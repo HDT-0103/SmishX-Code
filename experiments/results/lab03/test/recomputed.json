@@ -1,0 +1,87 @@
+{
+  "source": "MEASURED_RECOMPUTED_FROM_PUBLIC_TABLE",
+  "run_id": "Q1-f579d33698dd59e8",
+  "attempted_n": 50,
+  "success_n": 49,
+  "failed_n": 1,
+  "abstain_n": 0,
+  "scored_n": 49,
+  "coverage": 0.98,
+  "failure_rate": 0.02,
+  "positive_class": "malicious = phishing + spam (spam is NOT synonymous with phishing)",
+  "binary": {
+    "accuracy": 0.9591836734693877,
+    "precision": 0.92,
+    "recall": 1.0,
+    "f1": 0.9583333333333334,
+    "confusion_matrix": [
+      [
+        24,
+        2
+      ],
+      [
+        0,
+        23
+      ]
+    ],
+    "order": [
+      "legitimate",
+      "malicious"
+    ]
+  },
+  "three_class": {
+    "macro_f1": 0.8208818342151676,
+    "per_class": {
+      "legitimate": {
+        "support": 26,
+        "precision": 1.0,
+        "recall": 0.9230769230769231,
+        "f1": 0.9600000000000001
+      },
+      "spam": {
+        "support": 13,
+        "precision": 0.7142857142857143,
+        "recall": 0.7692307692307693,
+        "f1": 0.7407407407407408
+      },
+      "phishing": {
+        "support": 10,
+        "precision": 0.7272727272727273,
+        "recall": 0.8,
+        "f1": 0.761904761904762
+      }
+    },
+    "confusion_matrix": [
+      [
+        24,
+        2,
+        0
+      ],
+      [
+        0,
+        10,
+        3
+      ],
+      [
+        0,
+        2,
+        8
+      ]
+    ],
+    "order": [
+      "legitimate",
+      "spam",
+      "phishing"
+    ]
+  },
+  "latency_ms": {
+    "p50": 24469.0205,
+    "p95": 28209.07365,
+    "first_sample": 33729.661,
+    "warm_p50": 24437.856
+  },
+  "context_status_counts": {
+    "none": 50
+  },
+  "not_recomputed": "Token/call counters, private explanations and inference traces are not inferred from CSV."
+}

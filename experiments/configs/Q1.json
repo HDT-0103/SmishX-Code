@@ -1,0 +1,14 @@
+{
+  "id": "Q1",
+  "provider": "ollama",
+  "model": "qwen3.5:4b",
+  "evidence_mode": "none",
+  "spam_prompt": true,
+  "dataset_id": "D1",
+  "dataset_path": "data/dataset.csv",
+  "manifest_path": "data/manifests/D1.json",
+  "snapshot_path": null,
+  "split": "test",
+  "seed": 42,
+  "planned_n": 100
+}

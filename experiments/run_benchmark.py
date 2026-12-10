@@ -93,6 +93,10 @@ def main():
     ap.add_argument("--no-brand-search", action="store_true")
     args = ap.parse_args()
 
+    if not args.evidence_dir:
+        from smishx.security import require_live_opt_in
+        require_live_opt_in()
+
     safe = re.sub(r"[^A-Za-z0-9._-]+", "_", args.model)
     out = Path(args.out or REPO_ROOT / "experiments" / "results" / f"{safe}.jsonl")
     workdir = Path(args.workdir or REPO_ROOT / "experiments" / "results" / f"{safe}_analysis")

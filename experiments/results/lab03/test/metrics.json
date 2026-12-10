@@ -1,0 +1,101 @@
+{
+  "source": "MEASURED",
+  "attempted_n": 50,
+  "success_n": 49,
+  "failed_n": 1,
+  "abstain_n": 0,
+  "scored_n": 49,
+  "coverage": 0.98,
+  "failure_rate": 0.02,
+  "positive_class": "malicious = phishing + spam (spam is NOT synonymous with phishing)",
+  "binary": {
+    "accuracy": 0.9591836734693877,
+    "precision": 0.92,
+    "recall": 1.0,
+    "f1": 0.9583333333333334,
+    "confusion_matrix": [
+      [
+        24,
+        2
+      ],
+      [
+        0,
+        23
+      ]
+    ],
+    "order": [
+      "legitimate",
+      "malicious"
+    ]
+  },
+  "three_class": {
+    "macro_f1": 0.8208818342151676,
+    "per_class": {
+      "legitimate": {
+        "support": 26,
+        "precision": 1.0,
+        "recall": 0.9230769230769231,
+        "f1": 0.9600000000000001
+      },
+      "spam": {
+        "support": 13,
+        "precision": 0.7142857142857143,
+        "recall": 0.7692307692307693,
+        "f1": 0.7407407407407408
+      },
+      "phishing": {
+        "support": 10,
+        "precision": 0.7272727272727273,
+        "recall": 0.8,
+        "f1": 0.761904761904762
+      }
+    },
+    "confusion_matrix": [
+      [
+        24,
+        2,
+        0
+      ],
+      [
+        0,
+        10,
+        3
+      ],
+      [
+        0,
+        2,
+        8
+      ]
+    ],
+    "order": [
+      "legitimate",
+      "spam",
+      "phishing"
+    ]
+  },
+  "latency_ms": {
+    "p50": 24469.0205,
+    "p95": 28209.07365,
+    "first_sample": 33729.661,
+    "warm_p50": 24437.856
+  },
+  "llm_calls_per_sms": 2.0,
+  "retries": 0,
+  "token_usage": {
+    "reported_calls": 100,
+    "prompt_tokens": 67067,
+    "completion_tokens": 8540,
+    "total_tokens": 75607
+  },
+  "context_status_counts": {
+    "none": 50
+  },
+  "inference_latency_ms": {
+    "p50": 24408.001,
+    "p95": 28175.84405
+  },
+  "error_types": {
+    "INVALID_OUTPUT_OR_INPUT": 1
+  },
+  "caveat": "Metrics condition on successful end-to-end outputs; report coverage and selection bias. Missing classes have zero F1."
+}

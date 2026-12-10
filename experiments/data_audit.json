@@ -1,0 +1,40 @@
+{
+  "dataset_id": "D1",
+  "dataset_sha256": "8d65e373b17477c34e8f1c619e6f59d249e8fca21276cabdd03a55d11a469285",
+  "n": 1200,
+  "labels_original": {
+    "legitimate": 622,
+    "spam": 319,
+    "smishing": 259
+  },
+  "labels_adapted": {
+    "legitimate": 622,
+    "spam": 319,
+    "phishing": 259
+  },
+  "exact_duplicate_excess": 13,
+  "normalized_duplicate_excess": 93,
+  "near_template_groups": 963,
+  "invalid_metadata": [
+    {
+      "sample_id": "D1-1059",
+      "invalid_fields": {
+        "if_URL": "1 1",
+        "if_phone": "0 0",
+        "if_email": "0 0"
+      }
+    },
+    {
+      "sample_id": "D1-1060",
+      "invalid_fields": {
+        "if_URL": "1 1",
+        "if_phone": "0 0",
+        "if_email": "0 0"
+      }
+    }
+  ],
+  "raw_modified": false,
+  "normalization": "NFKC + casefold + whitespace",
+  "near_duplicate_method": "token Jaccard >= 0.85 OR URL/number-masked template equality",
+  "conflicting_group_labels": 1
+}

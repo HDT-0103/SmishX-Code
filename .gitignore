@@ -44,6 +44,9 @@ MANIFEST
 # ------------------------------------------------------------------------------
 venv/
 .venv/
+.local/
+data/independent/private/
+experiments/runs/
 env/
 ENV/
 env.bak/
@@ -113,6 +116,10 @@ experiments/results/*
 !experiments/results/*.md
 !experiments/results/*.json
 !experiments/results/*.csv
+!experiments/results/lab03/
+!experiments/results/lab03/*.json
+!experiments/results/lab03/*.csv
+!experiments/results/lab03/*.png
 experiments/results/raw_dumps/
 experiments/results/screenshots/
 

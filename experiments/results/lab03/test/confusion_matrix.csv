@@ -1,0 +1,4 @@
+actual/predicted,legitimate,spam,phishing
+legitimate,24,2,0
+spam,0,10,3
+phishing,0,2,8

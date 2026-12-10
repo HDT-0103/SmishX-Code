@@ -1,0 +1,6 @@
+Extract any URLs, and brand names from the following SMS message.
+        Your output should be in json format and should not have any other output: 
+        - is_URL: true or false
+        - URLs: if no URL in SMS, answer non. If there are URLs, the response should be a list, each element is a URL extracted from the SMS. 
+        - is_brand: true or false
+        - brands: if no brand name in SMS, answer non. If there are brand names, the response should be a list, each element is a brand name extracted from the SMS. You can extract the brand name from the SMS content and the URL.

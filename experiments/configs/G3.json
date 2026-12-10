@@ -1,0 +1,14 @@
+{
+  "id": "G3",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "evidence_mode": "frozen_snapshot",
+  "spam_prompt": false,
+  "dataset_id": "D1",
+  "dataset_path": "data/dataset.csv",
+  "manifest_path": "data/manifests/D1.json",
+  "snapshot_path": "data/snapshots/approved.json",
+  "split": "test",
+  "seed": 42,
+  "planned_n": 100
+}

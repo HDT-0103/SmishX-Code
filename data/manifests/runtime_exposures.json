@@ -1,0 +1,12 @@
+{
+  "dataset_sha256": "8d65e373b17477c34e8f1c619e6f59d249e8fca21276cabdd03a55d11a469285",
+  "sample_ids": [
+    "D1-0122"
+  ],
+  "source_runs": [
+    "Q1-6dad8cf8de8c211e",
+    "Q1-b7117669541950ec"
+  ],
+  "reason": "Early runtime compatibility diagnostics before dev-only policy; exclude whole identified groups from pristine test eligibility",
+  "not_label_performance_tuning": true
+}

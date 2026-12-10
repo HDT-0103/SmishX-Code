@@ -1,0 +1,9 @@
+sample_id,taxonomy,status,ground_truth,prediction,review_status
+D1-0380,INVALID_OUTPUT_OR_INPUT,error,legitimate,,PENDING_HUMAN_REVIEW
+D1-0768,spam_confusion,ok,spam,phishing,PENDING_HUMAN_REVIEW
+D1-0960,spam_confusion,ok,phishing,spam,PENDING_HUMAN_REVIEW
+D1-0878,false_positive_legitimate,ok,legitimate,spam,PENDING_HUMAN_REVIEW
+D1-0037,false_positive_legitimate,ok,legitimate,spam,PENDING_HUMAN_REVIEW
+D1-0941,spam_confusion,ok,spam,phishing,PENDING_HUMAN_REVIEW
+D1-0776,spam_confusion,ok,spam,phishing,PENDING_HUMAN_REVIEW
+D1-0957,spam_confusion,ok,phishing,spam,PENDING_HUMAN_REVIEW

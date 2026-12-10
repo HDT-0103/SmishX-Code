@@ -142,6 +142,8 @@ def main():
     ap.add_argument("--record", action="store_true",
                     help="enable POST /runs/{id}/approve to save reviewed runs into recorded_runs/")
     args = ap.parse_args()
+    from smishx.security import require_live_opt_in
+    require_live_opt_in()
     if args.record:
         os.environ["WORKER_RECORD"] = "1"
     import uvicorn

@@ -1,0 +1,2 @@
+source,attempted_n,success_n,failed_n,abstain_n,scored_n,coverage,failure_rate,positive_class,llm_calls_per_sms,retries,caveat,binary_accuracy,binary_precision,binary_recall,binary_f1,latency_ms_p50,latency_ms_p95,latency_ms_first_sample,latency_ms_warm_p50
+MEASURED,50,49,1,0,49,0.98,0.02,malicious = phishing + spam (spam is NOT synonymous with phishing),2.0,0,Metrics condition on successful end-to-end outputs; report coverage and selection bias. Missing classes have zero F1.,0.9591836734693877,0.92,1.0,0.9583333333333334,24469.0205,28209.07365,33729.661,24437.856

@@ -590,7 +590,7 @@ class SMSPhishingDetector:
     
     def _get_detection_prompt_template(self) -> str:
         """Get the main detection prompt template."""
-        return """I want you to act as a spam detector to determine whether a given SMS is phishing, spam, or legitimate. Your analysis should be thorough and evidence-based. Analyze the SMS by following these steps:
+        return r"""I want you to act as a spam detector to determine whether a given SMS is phishing, spam, or legitimate. Your analysis should be thorough and evidence-based. Analyze the SMS by following these steps:
         1. If the SMS is promoting any of the following categories: Online gambling, bets, spins, adult content, digital currency, lottery, it is either spam or phishing.
         2. The SMS is legitimate if it is from known organizations, such as appointment reminders,  OTP (One-Time Password) verification, delivery notifications, account updates, tracking information, or other expected messages.
         3. The SMS is considered legitimate if it involves a conversation between friends, family members, or colleagues.
@@ -649,6 +649,9 @@ def detect_sms_phishing(
 
 # Example usage
 if __name__ == "__main__":
+    # Legacy entry point opens SMS URLs. Use `python -m experiments.run` instead.
+    from smishx.security import require_live_opt_in
+    require_live_opt_in()
     # Example SMS message
     test_sms = "[US POSTAL] Your package is ready for delivery. Confirm your address to avoid returns: https://dik.si/postal"
     # test_sms = "Need to set up data and picture messaging? Mint mobile will be sending you a message with instructions shortly. Or check it out bit.ly/mintapn"

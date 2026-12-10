@@ -138,6 +138,9 @@ def main():
     ap.add_argument("--limit", type=int, default=None, help="Only the first N URLs")
     args = ap.parse_args()
 
+    from smishx.security import require_live_opt_in
+    require_live_opt_in()
+
     out = Path(args.out)
     (out / "urls").mkdir(parents=True, exist_ok=True)
     (out / "screens").mkdir(exist_ok=True)

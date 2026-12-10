@@ -25,7 +25,10 @@ def load(paths):
         with open(path, encoding="utf-8") as f:
             for line in f:
                 r = json.loads(line)
-                by_model.setdefault(r["model"], {})[r["idx"]] = r
+                bucket = by_model.setdefault(r["model"], {})
+                if r["idx"] in bucket and bucket[r["idx"]] != r:
+                    raise ValueError("Conflicting legacy predictions for same model/index; use experiments.run run manifests")
+                bucket[r["idx"]] = r
     return by_model
 
 
@@ -36,7 +39,7 @@ def evaluate(model, recs):
     per_label_flagged = Counter()
     for r in recs.values():
         y = r["label"] != "legitimate"
-        p = to_bool(r.get("category"))
+        p = None if r.get("detection_failed") or r.get("error") else to_bool(r.get("category"))
         if p is None:
             unparsed += 1
             continue
