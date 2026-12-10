@@ -1,0 +1,158 @@
+{
+ "started": "2026-12-10T12:06:02+0700",
+ "model": "gemini-3.5-flash-lite",
+ "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+ "params": {
+  "temperature": "not set (provider default)",
+  "max_tokens": {
+   "screenshot_description": 300,
+   "other_calls": "not set"
+  },
+  "response_format": "json_object as in main.py"
+ },
+ "git_commit": "04ba7b50db52abef6c3aab4e7abfb3b9a55b01da-dirty",
+ "dataset_sha256": "8d65e373b17477c34e8f1c619e6f59d249e8fca21276cabdd03a55d11a469285",
+ "evidence_index_sha256": "8d295cfb5c4bfa1afdcef782490230da09693db93f33191d84927e55f5b84e0e",
+ "evidence_mode": "cache",
+ "subset_file": "stratified_120.json",
+ "subset_sha256": "bd8443295ea81cecbac8cd2a44e6a278a8e1dd594ea9596cc3bef7502db8688c",
+ "rpm": 5.0,
+ "max_retries": 5,
+ "screenshot": true,
+ "brand_search": false,
+ "comparable_to_paper": false,
+ "outcome": "quota",
+ "counts": {
+  "scored": 76,
+  "error": 1,
+  "evidence_missing": 1
+ },
+ "llm_stats": {
+  "calls": 311,
+  "retries": 2,
+  "vision_calls": 12,
+  "vision_truncated": 0,
+  "prompt_tokens": 182208,
+  "completion_tokens": 28854
+ },
+ "changed_between_sessions": [
+  "evidence_index_sha256",
+  "evidence_mode"
+ ],
+ "sessions": [
+  {
+   "started": "2026-12-10T10:57:02+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "04ba7b50db52abef6c3aab4e7abfb3b9a55b01da-dirty",
+   "dataset_sha256": "8d65e373b17477c34e8f1c619e6f59d249e8fca21276cabdd03a55d11a469285",
+   "evidence_index_sha256": null,
+   "evidence_mode": "no_url_only",
+   "subset_file": "pilot_10.json",
+   "subset_sha256": "8acbbaa82ee6e74e9084168abfa756b8b7ce77195f5264675be2958a7a84585a",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "finished",
+   "counts": {
+    "scored": 3,
+    "error": 0,
+    "evidence_missing": 0
+   },
+   "llm_stats": {
+    "calls": 9,
+    "retries": 0,
+    "vision_calls": 0,
+    "vision_truncated": 0,
+    "prompt_tokens": 4043,
+    "completion_tokens": 769
+   }
+  },
+  {
+   "started": "2026-12-10T11:23:48+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "04ba7b50db52abef6c3aab4e7abfb3b9a55b01da-dirty",
+   "dataset_sha256": "8d65e373b17477c34e8f1c619e6f59d249e8fca21276cabdd03a55d11a469285",
+   "evidence_index_sha256": "8d295cfb5c4bfa1afdcef782490230da09693db93f33191d84927e55f5b84e0e",
+   "evidence_mode": "cache",
+   "subset_file": "pilot_10.json",
+   "subset_sha256": "8acbbaa82ee6e74e9084168abfa756b8b7ce77195f5264675be2958a7a84585a",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "finished",
+   "counts": {
+    "scored": 6,
+    "error": 0,
+    "evidence_missing": 1
+   },
+   "llm_stats": {
+    "calls": 36,
+    "retries": 4,
+    "vision_calls": 3,
+    "vision_truncated": 0,
+    "prompt_tokens": 23201,
+    "completion_tokens": 3585
+   }
+  },
+  {
+   "started": "2026-12-10T12:06:02+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "04ba7b50db52abef6c3aab4e7abfb3b9a55b01da-dirty",
+   "dataset_sha256": "8d65e373b17477c34e8f1c619e6f59d249e8fca21276cabdd03a55d11a469285",
+   "evidence_index_sha256": "8d295cfb5c4bfa1afdcef782490230da09693db93f33191d84927e55f5b84e0e",
+   "evidence_mode": "cache",
+   "subset_file": "stratified_120.json",
+   "subset_sha256": "bd8443295ea81cecbac8cd2a44e6a278a8e1dd594ea9596cc3bef7502db8688c",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "quota",
+   "counts": {
+    "scored": 76,
+    "error": 1,
+    "evidence_missing": 1
+   },
+   "llm_stats": {
+    "calls": 311,
+    "retries": 2,
+    "vision_calls": 12,
+    "vision_truncated": 0,
+    "prompt_tokens": 182208,
+    "completion_tokens": 28854
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "_fixture": "FIXTURE, không phải dữ liệu thật",
+ "url": "https://tx.vc/o/b1a7b",
+ "normalized_url": "https://tx.vc/o/b1a7b",
+ "final_url": "https://tx.vc/o/b1a7b",
+ "redirect_chain": [
+  [
+   "https://tx.vc/o/b1a7b",
+   200
+  ]
+ ],
+ "jina_content": "Title: Unsubscribe\n\nYou have been opted out of marketing messages.",
+ "domain_info": "{'domain_name': 'TX.VC', 'registrar': 'Example Registrar', 'creation_date': '2015-06-10'}",
+ "screenshot": "screens/c404a4647a6ad2e4.png",
+ "collected_at": "FIXTURE"
+}

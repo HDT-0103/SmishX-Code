@@ -1,0 +1,16 @@
+{
+ "_fixture": "FIXTURE, không phải dữ liệu thật",
+ "url": "lottogo.co/emaq",
+ "normalized_url": "http://lottogo.co/emaq",
+ "final_url": "https://lottogo.co/emaq",
+ "redirect_chain": [
+  [
+   "https://lottogo.co/emaq",
+   200
+  ]
+ ],
+ "jina_content": "Title: LottoGo - EuroMillions\n\nComplete your registration. 20 bets for GBP 2. Draw closes tonight 23:59. 18+ only. Terms and conditions apply.",
+ "domain_info": "{'domain_name': 'LOTTOGO.CO', 'registrar': 'Example Registrar', 'creation_date': '2016-03-01'}",
+ "screenshot": "screens/2c263cffaeff2b7c.png",
+ "collected_at": "FIXTURE"
+}

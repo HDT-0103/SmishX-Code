@@ -155,7 +155,8 @@ class TestMainModuleLogic(unittest.TestCase):
             "tags": {"smish", "test"},
             "nested": {"key": "val"},
         }
-        serialized = SMSPhishingDetector._prepare_for_json_serialization(None, sample_dict)
+        serialized = SMSPhishingDetector._prepare_for_json_serialization(
+            SMSPhishingDetector.__new__(SMSPhishingDetector), sample_dict)  # recursive: needs self
         self.assertEqual(serialized["time"], "2025-01-01T12:00:00")
         self.assertIsInstance(serialized["tags"], list)
         self.assertEqual(serialized["nested"]["key"], "val")

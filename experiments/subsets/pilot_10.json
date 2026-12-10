@@ -1,0 +1,1 @@
+{"n": 10, "seed": 42, "from": "stratified_120.json", "groups": {"legitimate_no_url": [387, 89, 30], "spam_url": [953, 889], "smishing_url": [786, 759, 1103], "legitimate_url": [25, 1153]}, "idx": [387, 89, 30, 953, 889, 786, 759, 1103, 25, 1153]}

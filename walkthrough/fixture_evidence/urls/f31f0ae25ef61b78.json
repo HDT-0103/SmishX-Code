@@ -1,0 +1,16 @@
+{
+ "_fixture": "FIXTURE, không phải dữ liệu thật",
+ "url": "www.textcomp.com",
+ "normalized_url": "http://www.textcomp.com",
+ "final_url": "http://www.textcomp.com",
+ "redirect_chain": [
+  [
+   "http://www.textcomp.com",
+   200
+  ]
+ ],
+ "jina_content": "Title: TextComp\n\nWeekly GBP 250 prize draw. Text ENTER to 88877. 18+ only. Standard message rates apply.",
+ "domain_info": "{'domain_name': 'TEXTCOMP.COM', 'registrar': 'Example Registrar', 'creation_date': '2012-01-20'}",
+ "screenshot": "screens/f31f0ae25ef61b78.png",
+ "collected_at": "FIXTURE"
+}

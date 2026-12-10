@@ -6,11 +6,12 @@ set -euo pipefail
 USER_NAME="${1:?kaggle username}"
 cd "$(dirname "$0")/.."
 B=kaggle/build/smishx-code
-rm -rf "$B" && mkdir -p "$B"/{data,experiments}
+rm -rf "$B" && mkdir -p "$B"/{data,experiments,scripts}
 # No crawler: model runs on Kaggle use pre-collected evidence and never open URLs
 cp main.py config.py requirements.txt "$B"/
 cp data/dataset.csv "$B"/data/
-cp experiments/run_benchmark.py experiments/evaluate.py "$B"/experiments/
+cp experiments/run_benchmark.py experiments/evaluate.py experiments/llm_guard.py "$B"/experiments/
+cp scripts/collect_evidence.py "$B"/scripts/  # URL pattern used by run_benchmark
 cat > "$B"/dataset-metadata.json <<EOF
 { "title": "smishx-code", "id": "${USER_NAME}/smishx-code", "licenses": [{ "name": "other" }] }
 EOF
