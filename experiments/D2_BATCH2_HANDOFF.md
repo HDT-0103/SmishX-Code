@@ -18,10 +18,10 @@ Các file output nằm trong `experiments/results/d2/`. Mỗi phần chạy các
 
 Máy khác thì `git pull` trước. Lệnh dưới là cho phần B. Với phần C: đổi cả 3 chỗ `partB` thành `partC` và dùng key 3.
 
-Cần có `evidence_d2/` (không nằm trong git). Đặt key của phần đó vào biến môi trường của phiên đó; biến này được ưu tiên hơn `.env`. Không in và không commit key.
+Cần có `evidence_d2/` (không nằm trong git). Key 2 và 3 nằm trong `.env` (`LLM_API_KEY_2`, `LLM_API_KEY_3`); lệnh dưới nạp vào biến môi trường mà không in ra; biến này được ưu tiên hơn `.env`. Không in và không commit key.
 
 ```powershell
-$env:LLM_API_KEY = '<key của phần này>'
+$env:LLM_API_KEY = & .\.venv\Scripts\python.exe -c "from dotenv import dotenv_values; print(dotenv_values('.env')['LLM_API_KEY_2'])"   # phần C: LLM_API_KEY_3
 .\.venv\Scripts\python.exe experiments/run_benchmark.py --model gemini-3.5-flash-lite --dataset data/D2_dataset.csv --evidence-dir evidence_d2 --rpm 5 --idx-file experiments/subsets/d2_rest_partB.json --out experiments/results/d2/gemini-3.5-flash-lite_D2_partB.jsonl --workdir experiments/results/d2/_analysis_partB
 ```
 
