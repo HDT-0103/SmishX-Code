@@ -5,11 +5,11 @@ Chạy trên nhánh `run_D2`, ở thư mục gốc repo `SmishX-Paper`. Kaggle d
 
 ## Trạng thái D2 (kiểm tra 2026-12-11)
 
-| File | Nội dung |
-|---|---|
-| `data/D2_dataset.csv` | 300 SMS tiếng Việt, SHA-256 `a158bf50…c7a5` (khớp `D2_README.md`) |
-| `data/D2_README.md` | datasheet: nguồn, nhãn, lọc, lấy mẫu (dùng cho phần Dataset của report) |
-| `data/make_d2.py` | script tạo lại D2 (chạy ở repo ViGuard, không chạy ở đây) |
+| File                    | Nội dung                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| `data/D2_dataset.csv` | 300 SMS tiếng Việt, SHA-256 `a158bf50…c7a5` (khớp `D2_README.md`)       |
+| `data/D2_README.md`   | datasheet: nguồn, nhãn, lọc, lấy mẫu (dùng cho phần Dataset của report) |
+| `data/make_d2.py`     | script tạo lại D2 (chạy ở repo ViGuard, không chạy ở đây)              |
 
 - **Bước check: 0 error, sẵn sàng chạy.**
 - Phân bố: safe / advertisement / scam = 100 / 100 / 100; mỗi nhãn 50 tin có URL, 50 tin không.
@@ -23,15 +23,15 @@ Chạy trên nhánh `run_D2`, ở thư mục gốc repo `SmishX-Paper`. Kaggle d
 
 ## Các bước còn lại
 
-| Bước | Lệnh | Mất bao lâu |
-|---|---|---|
-| ~~1. Kiểm tra + chép vào `data/`~~ | ~~`bash scripts/d2_pipeline.sh check data/D2_dataset.csv`~~ | đã xong |
-| 2. Thu evidence **trên máy này** (mở các link trong D2) | `bash scripts/d2_pipeline.sh evidence` | ~10–30 phút |
-| 3. Đẩy code + D2 + evidence lên Kaggle | `bash scripts/d2_pipeline.sh upload` | ~5 phút |
-| 4. Chạy Qwen3-VL 8B + Gemma 3 12B trên Kaggle | `bash scripts/d2_pipeline.sh push` | ~1 h mỗi model, chạy song song |
-| 5. Xem tiến độ | `bash scripts/d2_pipeline.sh status` | |
-| 6. Lấy kết quả + tính metric | `bash scripts/d2_pipeline.sh fetch` | ~1 phút |
-| 7. Gửi D2 + evidence cho 2 bạn | `bash scripts/d2_pipeline.sh share` → `dist/D2_share.zip` | vài giây |
+| Bước                                                                          | Lệnh                                                          | Mất bao lâu                    |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------- |
+| ~~1. Kiểm tra + chép vào `data/`~~                                        | ~~`bash scripts/d2_pipeline.sh check data/D2_dataset.csv`~~ | đã xong                        |
+| 2. Thu evidence **trên máy này** (mở các link trong D2)<br />-> Done | `bash scripts/d2_pipeline.sh evidence`                       | ~10–30 phút                    |
+| 3. Đẩy code + D2 + evidence lên Kaggle                                       | `bash scripts/d2_pipeline.sh upload`                         | ~5 phút                         |
+| 4. Chạy Qwen3-VL 8B + Gemma 3 12B trên Kaggle                                 | `bash scripts/d2_pipeline.sh push`                           | ~1 h mỗi model, chạy song song |
+| 5. Xem tiến độ                                                               | `bash scripts/d2_pipeline.sh status`                         |                                  |
+| 6. Lấy kết quả + tính metric                                                | `bash scripts/d2_pipeline.sh fetch`                          | ~1 phút                         |
+| 7. Gửi D2 + evidence cho 2 bạn                                                | `bash scripts/d2_pipeline.sh share` → `dist/D2_share.zip` | vài giây                       |
 
 - Bước 2 nên chạy **ngay**: link lừa đảo chết rất nhanh. Chỉ bước này mở link; notebook Kaggle chặn mọi kết nối ra ngoài (`--evidence-dir`), nên không lặp lại chuyện bị khoá tài khoản. Bước 2 cần `crawler_proj/node_modules` (đã có từ lần thu evidence D1) để chụp screenshot.
 - Bước 4: Kaggle chỉ cho 2 notebook GPU cùng lúc, đừng chạy notebook GPU khác trong lúc này.
