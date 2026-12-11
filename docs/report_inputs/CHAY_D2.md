@@ -19,6 +19,17 @@ Chạy trên nhánh `run_D2`, ở thư mục gốc repo `SmishX-Paper`. Kaggle d
   - `annotator_2` trống: data chỉ có 1 nhãn đã kiểm, không có người gán thứ hai → report ghi là hạn chế.
 - Có 3 tin `scam` mà link đã bị **nguồn gốc che một phần** (`VN062`, `VN201` có `[NUMBER]` trong tên miền; `VN167` có `[MONEY]` dính vào tên miền) → không thu được evidence cho 3 tin này, model chỉ dựa vào nội dung SMS. Ghi trong report.
 - Ngược lại, bộ thu evidence tìm thêm link trong `VN036`, `VN244`, `VN285` (tên miền `.de` viết lẫn hoa thường, `if_URL=0` trong file) → 150 tin có evidence.
+- `VN008` (scam): link gốc bị nguồn che **toàn bộ** thành `[URL]`, file ghi `if_URL=0`. **Giữ nguyên file** (đã khoá hash); xử lý lúc phân tích.
+- **Khi tách kết quả theo link, dùng 3 nhóm, xác định từ `evidence_d2/index.json` chứ không từ `if_URL`:**
+
+  | Nhãn | Có link + evidence | Link bị che (không evidence) | Không link |
+  |---|---|---|---|
+  | safe | 50 | 0 | 50 |
+  | advertisement | 50 | 0 | 50 |
+  | scam | 50 (47 `if_URL=1` + `VN036`, `VN244`, `VN285`) | 4 (`VN008`, `VN062`, `VN167`, `VN201`) | 46 |
+
+  So sánh với D1: ở D1 link gần như lộ nhãn (legitimate 11% có link, smishing 93%, spam 99%); D2 cân bằng 50/50 trong từng nhãn.
+- Evidence D2 (bước 2 đã chạy): 137 URL khác nhau, 73 còn truy cập được (53%), 87 screenshot.
 - Hạn chế cần ghi trong report (theo `D2_README.md`): nhãn là nhãn ViGuard đã kiểm nhưng chưa "Approved"; 236/300 tin thuộc tập train của ViGuard → **không dùng D2 để đánh giá model ViGuard**, chỉ dùng cho SmishX (zero-shot, không train).
 
 ## Các bước còn lại
