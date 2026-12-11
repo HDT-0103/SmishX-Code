@@ -258,4 +258,4 @@ Metric D2: chép `data/D2_dataset.csv` và file `..._D2_all285_clean.jsonl` (đ�
 | `cleanup` | code đã dọn |
 | `son-final` | `cleanup` + `d2-gemini`, bỏ file dư thừa |
 
-Commit chứa đủ code và kết quả của `son-final`: `1df7f1b57406bf61cfbd43eab4220836ad66a9ef` (commit sau đó chỉ ghi dòng này).
+Commit chứa đủ code và kết quả của `son-final`: `51d981778d3e51399f8b94586bd0eb7c3af8030b` (commit sau đó chỉ ghi dòng này).
