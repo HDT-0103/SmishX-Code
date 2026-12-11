@@ -221,7 +221,7 @@ If using this implementation or reproduction materials, please cite the original
 
 ## 9. Gemini rerun (nhánh `son-final`)
 
-Model `gemini-3.5-flash-lite`, cached evidence. **KHÔNG so sánh trực tiếp với paper.** Nhãn D2 chưa Approved.
+Model `gemini-3.5-flash-lite`, cached evidence. **KHÔNG so sánh trực tiếp với paper.** Nhãn D2 đã Approved (theo xác nhận của Sơn, 2026-12-11).
 
 | Tập | n | TP/FP/TN/FN | Báo cáo |
 |---|---:|---|---|

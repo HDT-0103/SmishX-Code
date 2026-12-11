@@ -1,6 +1,6 @@
 # Kết quả D2 (SMS tiếng Việt): gemini-3.5-flash-lite
 
-> **D2 n=285/300 chấm được. Mọi phần đã chạy (không còn tin chờ); 15 tin không chấm được. Nhãn D2 chưa Approved, cached evidence, chạy qua nhiều phiên và API key, không so sánh trực tiếp với paper.**
+> **D2 n=285/300 chấm được. Mọi phần đã chạy (không còn tin chờ); 15 tin không chấm được. Nhãn D2 đã Approved (theo xác nhận của Sơn, 2026-12-11), cached evidence, chạy qua nhiều phiên và API key, không so sánh trực tiếp với paper.**
 
 ## Cách chọn mẫu (2026-12-11)
 - Ban đầu: mẫu cân bằng 40/40/40 (seed 42 và 43), chấm 119 tin; 7 tin `evidence_missing` được thay bằng tin khác cùng nhãn.
@@ -88,7 +88,7 @@ Sai thêm ở phương án B: 82 tin advertisement bị gắn malicious (VN002, 
 ## Hạn chế
 - Prompt phát hiện coi spam là đối tượng cần gắn cờ, nên phương án B không khớp mục tiêu của prompt.
 - Evidence cũ: trong 137 URL của cả D2, 70 bản ghi `jina_content` là JSON lỗi và 84 bản ghi không có WHOIS.
-- Nhãn D2 chưa Approved. Mỗi tin chấm một lần.
+- Nhãn D2 đã Approved (theo xác nhận của Sơn, 2026-12-11). Mỗi tin chấm một lần.
 
 ## Mốc trước (đã được thay thế)
 File clean của n=119 và n=230 đã bỏ khỏi `son-final`, còn trong lịch sử nhánh `d2-gemini`.
