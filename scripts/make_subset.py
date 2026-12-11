@@ -2,6 +2,8 @@
 Pick a label-stratified subset of data/dataset.csv and save the row indices.
 
     python scripts/make_subset.py --n 120 --seed 42
+    python scripts/make_subset.py --n 100 --seed 43 --exclude experiments/subsets/stratified_120.json \
+        --out experiments/subsets/stratified_ext100.json
 
 The indices are stored in random order, so a run that stops half way has still covered all
 labels roughly in proportion.
@@ -27,12 +29,14 @@ def allocate(counts, n):
     return out
 
 
-def make_subset(rows, n, seed):
+def make_subset(rows, n, seed, exclude=()):
+    """Label shares follow the whole dataset; rows in `exclude` are never picked."""
     rng = random.Random(seed)
     take = allocate(Counter(r["label"] for r in rows), n)
     picked = []
     for label in sorted(take):
-        picked += rng.sample([i for i, r in enumerate(rows) if r["label"] == label], take[label])
+        picked += rng.sample([i for i, r in enumerate(rows)
+                              if r["label"] == label and i not in exclude], take[label])
     rng.shuffle(picked)
     return picked
 
@@ -42,18 +46,24 @@ def main():
     ap.add_argument("--n", type=int, default=120)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--dataset", default=str(REPO / "data" / "dataset.csv"))
+    ap.add_argument("--exclude", nargs="+", default=[], help="Subset files whose rows are skipped")
     ap.add_argument("--out", default=None, help="default experiments/subsets/stratified_<n>.json")
     args = ap.parse_args()
 
     with open(args.dataset, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    idx = make_subset(rows, args.n, args.seed)
+    exclude = set()
+    for path in args.exclude:
+        with open(path, encoding="utf-8") as f:
+            exclude |= set(json.load(f)["idx"])
+    idx = make_subset(rows, args.n, args.seed, exclude)
     labels = Counter(rows[i]["label"] for i in idx)
     with_url = Counter(rows[i]["label"] for i in idx if rows[i]["if_URL"].startswith("1"))
 
     out = Path(args.out or REPO / "experiments" / "subsets" / f"stratified_{args.n}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"n": len(idx), "seed": args.seed, "labels": dict(labels),
+                               "excluded": [Path(p).name for p in args.exclude],
                                "with_url": dict(with_url), "idx": idx}) + "\n", encoding="utf-8")
     print(f"{len(idx)} rows -> {out}")
     for label in sorted(labels):
