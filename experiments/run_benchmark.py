@@ -32,7 +32,8 @@ import config  # noqa: E402
 from main import SMSPhishingDetector  # noqa: E402
 from collect_evidence import extract_urls  # noqa: E402
 from evaluate import to_bool  # noqa: E402
-from llm_guard import FatalLLMError, GuardedLLM, LLMError, QuotaExhausted  # noqa: E402
+from llm_guard import (DEFAULT_MAX_RETRIES, DEFAULT_RPM, FatalLLMError, GuardedLLM,  # noqa: E402
+                       LLMError, QuotaExhausted)
 
 EXIT_ERRORS, EXIT_FATAL, EXIT_QUOTA = 1, 2, 75
 MAX_CONSECUTIVE_ERRORS = 5
@@ -182,8 +183,8 @@ def main(argv=None):
                     help="Use web evidence from scripts/collect_evidence.py; no URL is contacted")
     ap.add_argument("--no-screenshot", action="store_true")
     ap.add_argument("--no-brand-search", action="store_true")
-    ap.add_argument("--rpm", type=float, default=0, help="Max LLM requests per minute (0 = no limit)")
-    ap.add_argument("--max-retries", type=int, default=5, help="Retries for 429 / server errors")
+    ap.add_argument("--rpm", type=float, default=DEFAULT_RPM, help="Max LLM requests per minute (0 = no limit)")
+    ap.add_argument("--max-retries", type=int, default=DEFAULT_MAX_RETRIES, help="Retries for 429 / server errors")
     ap.add_argument("--idx-file", default=None,
                     help="Run only these rows (scripts/make_subset.py); --start/--limit slice this list")
     ap.add_argument("--only-no-url", action="store_true",

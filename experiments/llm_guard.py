@@ -17,6 +17,9 @@ import openai
 
 # A server asking to wait longer than this is treated as an exhausted daily quota
 MAX_WAIT_S = 300.0
+# Defaults shared by GuardedLLM and run_benchmark.py (--rpm, --max-retries)
+DEFAULT_RPM = 0  # 0 = no limit
+DEFAULT_MAX_RETRIES = 5
 
 
 class LLMError(BaseException):
@@ -69,8 +72,8 @@ def retry_delay(e):
             return float(value)
         except ValueError:
             pass
-    m = re.search(r"retryDelay\W+?([\d.]+)s", _error_text(e))
-    return float(m.group(1)) if m else None
+    match = re.search(r"retryDelay\W+?([\d.]+)s", _error_text(e))
+    return float(match.group(1)) if match else None
 
 
 def is_daily_quota(e):
@@ -78,7 +81,7 @@ def is_daily_quota(e):
 
 
 class GuardedLLM:
-    def __init__(self, rpm=0, max_retries=5, sleep=time.sleep, clock=time.monotonic):
+    def __init__(self, rpm=DEFAULT_RPM, max_retries=DEFAULT_MAX_RETRIES, sleep=time.sleep, clock=time.monotonic):
         self.bucket = TokenBucket(rpm, clock=clock, sleep=sleep)
         self.max_retries, self.sleep = max_retries, sleep
         self.stats = {"calls": 0, "retries": 0, "vision_calls": 0, "vision_truncated": 0,

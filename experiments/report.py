@@ -31,27 +31,27 @@ def wilson(k, n, z=1.959964):
 def summarize(recs, wanted=None):
     """recs: {idx: record}. wanted: set of rows to score (None = all in the file)."""
     ids = set(recs) if wanted is None else set(wanted)
-    s = dict(tp=0, fp=0, tn=0, fn=0, errors=0, evidence_missing=0, not_run=0)
+    counts = dict(tp=0, fp=0, tn=0, fn=0, errors=0, evidence_missing=0, not_run=0)
     for i in ids:
-        r = recs.get(i)
-        if r is None:
-            s["not_run"] += 1
-        elif r.get("evidence_missing"):
-            s["evidence_missing"] += 1
-        elif r.get("error") or to_bool(r.get("category")) is None:
-            s["errors"] += 1
+        rec = recs.get(i)
+        if rec is None:
+            counts["not_run"] += 1
+        elif rec.get("evidence_missing"):
+            counts["evidence_missing"] += 1
+        elif rec.get("error") or to_bool(rec.get("category")) is None:
+            counts["errors"] += 1
         else:
-            y, p = r["label"] != "legitimate", to_bool(r["category"])
-            s[("t" if y == p else "f") + ("p" if p else "n")] += 1
-    s["n"] = s["tp"] + s["fp"] + s["tn"] + s["fn"]
-    return s
+            actual, predicted = rec["label"] != "legitimate", to_bool(rec["category"])
+            counts[("t" if actual == predicted else "f") + ("p" if predicted else "n")] += 1
+    counts["n"] = counts["tp"] + counts["fp"] + counts["tn"] + counts["fn"]
+    return counts
 
 
-def show(model, s):
-    tp, fp, tn, fn, n = s["tp"], s["fp"], s["tn"], s["fn"], s["n"]
+def show(model, summary):
+    tp, fp, tn, fn, n = summary["tp"], summary["fp"], summary["tn"], summary["fn"], summary["n"]
     print(f"\n== {model}")
-    print(f"scored n={n}  errors={s['errors']}  evidence_missing={s['evidence_missing']}  "
-          f"not run={s['not_run']}")
+    print(f"scored n={n}  errors={summary['errors']}  evidence_missing={summary['evidence_missing']}  "
+          f"not run={summary['not_run']}")
     if not n:
         return
     for name, k, d in (("accuracy", tp + tn, n), ("precision", tp, tp + fp), ("recall", tp, tp + fn)):

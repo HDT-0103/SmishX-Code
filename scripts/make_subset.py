@@ -23,20 +23,20 @@ def allocate(counts, n):
     """Largest-remainder allocation of n over the labels."""
     total = sum(counts.values())
     exact = {k: n * v / total for k, v in counts.items()}
-    out = {k: int(x) for k, x in exact.items()}
-    for k in sorted(exact, key=lambda k: (out[k] - exact[k], k))[: n - sum(out.values())]:
-        out[k] += 1
-    return out
+    share = {k: int(x) for k, x in exact.items()}
+    for k in sorted(exact, key=lambda k: (share[k] - exact[k], k))[: n - sum(share.values())]:
+        share[k] += 1
+    return share
 
 
 def make_subset(rows, n, seed, exclude=()):
     """Label shares follow the whole dataset; rows in `exclude` are never picked."""
     rng = random.Random(seed)
-    take = allocate(Counter(r["label"] for r in rows), n)
+    per_label = allocate(Counter(r["label"] for r in rows), n)
     picked = []
-    for label in sorted(take):
+    for label in sorted(per_label):
         picked += rng.sample([i for i, r in enumerate(rows)
-                              if r["label"] == label and i not in exclude], take[label])
+                              if r["label"] == label and i not in exclude], per_label[label])
     rng.shuffle(picked)
     return picked
 
