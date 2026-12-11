@@ -2,7 +2,11 @@
 
 Nhánh `d2-gemini`. Model `gemini-3.5-flash-lite`, 5 RPM, prompt và tham số giữ nguyên.
 
-## Trạng thái (2026-12-11)
+## Cập nhật cuối (2026-12-11)
+
+A và B đã chạy xong và gộp (xem `RESULTS_D2.md`). C chưa chạy: `subsets/d2_partC_pending.json`. Bảng dưới là lúc chia.
+
+## Trạng thái lúc chia
 
 D2 có 300 tin. Đã có kết quả cho 133 tin trước khi chia (gồm VN152 lỗi, 7 tin `evidence_missing` và 6 tin batch2). Bỏ VN062, VN167, VN201 (thiếu evidence). Còn **164 tin**:
 
