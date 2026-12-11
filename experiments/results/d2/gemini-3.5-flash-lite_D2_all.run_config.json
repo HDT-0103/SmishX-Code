@@ -1,0 +1,451 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "merged_from": [
+  "gemini-3.5-flash-lite_D2.jsonl",
+  "gemini-3.5-flash-lite_D2_partB.jsonl",
+  "gemini-3.5-flash-lite_D2_partD.jsonl",
+  "gemini-3.5-flash-lite_D2_partE.jsonl"
+ ],
+ "n_ids": 297,
+ "n_scored": 285,
+ "llm_stats_all_sessions": {
+  "calls": 1362,
+  "retries": 231,
+  "vision_calls": 99,
+  "vision_truncated": 0,
+  "rate_limited": 0,
+  "prompt_tokens": 841849,
+  "completion_tokens": 130538
+ },
+ "sessions": [
+  {
+   "started": "2026-12-11T12:38:57+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "36f8c35bd9a1ab142beba19cbe893fd1da0ae290-dirty",
+   "dataset_sha256": "ba01a8251def6345a6a725b1797d0a78ea113a6a3e5b670bf9cc4b9bca07adee",
+   "evidence_index_sha256": "a9ac5d6f970b358db92b8920e2812984a3d899d74c48e2ff04b473d5df23f517",
+   "evidence_mode": "cache",
+   "subset_file": "d2_smoke_2.json",
+   "subset_sha256": "c8a6885df82fb323c7297a210d3a843d1f8324ce3fa7d8a20ad2a0152dca5abe",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "finished",
+   "counts": {
+    "scored": 2,
+    "error": 0,
+    "evidence_missing": 0
+   },
+   "llm_stats": {
+    "calls": 10,
+    "retries": 2,
+    "vision_calls": 1,
+    "vision_truncated": 0,
+    "rate_limited": 0,
+    "prompt_tokens": 10040,
+    "completion_tokens": 1104
+   }
+  },
+  {
+   "started": "2026-12-11T12:40:53+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "36f8c35bd9a1ab142beba19cbe893fd1da0ae290-dirty",
+   "dataset_sha256": "ba01a8251def6345a6a725b1797d0a78ea113a6a3e5b670bf9cc4b9bca07adee",
+   "evidence_index_sha256": "a9ac5d6f970b358db92b8920e2812984a3d899d74c48e2ff04b473d5df23f517",
+   "evidence_mode": "cache",
+   "subset_file": "d2_balanced_30.json",
+   "subset_sha256": "e189ff35d33cadc062a8eb3f8ce452bf818d1bc86925f2956aa63b8b74507afe",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "finished",
+   "counts": {
+    "scored": 26,
+    "error": 1,
+    "evidence_missing": 1
+   },
+   "llm_stats": {
+    "calls": 118,
+    "retries": 10,
+    "vision_calls": 11,
+    "vision_truncated": 0,
+    "rate_limited": 0,
+    "prompt_tokens": 80853,
+    "completion_tokens": 12308
+   }
+  },
+  {
+   "started": "2026-12-11T13:05:01+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "36f8c35bd9a1ab142beba19cbe893fd1da0ae290-dirty",
+   "dataset_sha256": "ba01a8251def6345a6a725b1797d0a78ea113a6a3e5b670bf9cc4b9bca07adee",
+   "evidence_index_sha256": "a9ac5d6f970b358db92b8920e2812984a3d899d74c48e2ff04b473d5df23f517",
+   "evidence_mode": "cache",
+   "subset_file": "d2_balanced_30.json",
+   "subset_sha256": "aa91098b7c4afa14bcbaea2377575f5732005ae21c6c297c1196222f9bdb668a",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "finished",
+   "counts": {
+    "scored": 1,
+    "error": 1,
+    "evidence_missing": 0
+   },
+   "llm_stats": {
+    "calls": 5,
+    "retries": 1,
+    "vision_calls": 0,
+    "vision_truncated": 0,
+    "rate_limited": 0,
+    "prompt_tokens": 1715,
+    "completion_tokens": 379
+   }
+  },
+  {
+   "started": "2026-12-11T13:58:18+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "940026ecd79a5a279ba6a6d401a3d5868d206889-dirty",
+   "dataset_sha256": "ba01a8251def6345a6a725b1797d0a78ea113a6a3e5b670bf9cc4b9bca07adee",
+   "evidence_index_sha256": "a9ac5d6f970b358db92b8920e2812984a3d899d74c48e2ff04b473d5df23f517",
+   "evidence_mode": "cache",
+   "subset_file": "d2_balanced_120.json",
+   "subset_sha256": "98755090a70ee9a6276d29317596d9edebd16856a130825c30e9ad86c2f6f46f",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "finished",
+   "counts": {
+    "scored": 84,
+    "error": 1,
+    "evidence_missing": 6
+   },
+   "llm_stats": {
+    "calls": 373,
+    "retries": 28,
+    "vision_calls": 28,
+    "vision_truncated": 0,
+    "rate_limited": 0,
+    "prompt_tokens": 259159,
+    "completion_tokens": 40035
+   }
+  },
+  {
+   "started": "2026-12-11T15:15:01+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "940026ecd79a5a279ba6a6d401a3d5868d206889-dirty",
+   "dataset_sha256": "ba01a8251def6345a6a725b1797d0a78ea113a6a3e5b670bf9cc4b9bca07adee",
+   "evidence_index_sha256": "a9ac5d6f970b358db92b8920e2812984a3d899d74c48e2ff04b473d5df23f517",
+   "evidence_mode": "cache",
+   "subset_file": "d2_repl1.json",
+   "subset_sha256": "aeeab48aae1bda2faff55eff638c194f99082bedb8b76046a8e69784c7607411",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "finished",
+   "counts": {
+    "scored": 6,
+    "error": 0,
+    "evidence_missing": 0
+   },
+   "llm_stats": {
+    "calls": 28,
+    "retries": 4,
+    "vision_calls": 2,
+    "vision_truncated": 0,
+    "rate_limited": 0,
+    "prompt_tokens": 17951,
+    "completion_tokens": 2803
+   }
+  },
+  {
+   "started": "2026-12-11T16:19:49+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "47850a6b45892cc59484809c66375ec0d3137da2-dirty",
+   "dataset_sha256": "ba01a8251def6345a6a725b1797d0a78ea113a6a3e5b670bf9cc4b9bca07adee",
+   "evidence_index_sha256": "a9ac5d6f970b358db92b8920e2812984a3d899d74c48e2ff04b473d5df23f517",
+   "evidence_mode": "cache",
+   "subset_file": "d2_rest_partA.json",
+   "subset_sha256": "d5be9079a718c8ebbcdccc7b5aea16c578d19655cda390e88e9e5578c6b211f3",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "finished",
+   "counts": {
+    "scored": 52,
+    "error": 1,
+    "evidence_missing": 2
+   },
+   "llm_stats": {
+    "calls": 283,
+    "retries": 78,
+    "vision_calls": 15,
+    "vision_truncated": 0,
+    "rate_limited": 0,
+    "prompt_tokens": 139218,
+    "completion_tokens": 22741
+   }
+  },
+  {
+   "started": "2026-12-11T17:19:13+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "fb16108253be9a4005a5d99bc790ca1b8e941fe6-dirty",
+   "dataset_sha256": "ba01a8251def6345a6a725b1797d0a78ea113a6a3e5b670bf9cc4b9bca07adee",
+   "evidence_index_sha256": "a9ac5d6f970b358db92b8920e2812984a3d899d74c48e2ff04b473d5df23f517",
+   "evidence_mode": "cache",
+   "subset_file": "d2_rest_partA.json",
+   "subset_sha256": "d5be9079a718c8ebbcdccc7b5aea16c578d19655cda390e88e9e5578c6b211f3",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "finished",
+   "counts": {
+    "scored": 0,
+    "error": 1,
+    "evidence_missing": 0
+   },
+   "llm_stats": {
+    "calls": 10,
+    "retries": 8,
+    "vision_calls": 0,
+    "vision_truncated": 0,
+    "rate_limited": 0,
+    "prompt_tokens": 248,
+    "completion_tokens": 89
+   }
+  },
+  {
+   "started": "2026-12-11T17:27:48+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "fb16108253be9a4005a5d99bc790ca1b8e941fe6-dirty",
+   "dataset_sha256": "ba01a8251def6345a6a725b1797d0a78ea113a6a3e5b670bf9cc4b9bca07adee",
+   "evidence_index_sha256": "a9ac5d6f970b358db92b8920e2812984a3d899d74c48e2ff04b473d5df23f517",
+   "evidence_mode": "cache",
+   "subset_file": "d2_rest_partA.json",
+   "subset_sha256": "d5be9079a718c8ebbcdccc7b5aea16c578d19655cda390e88e9e5578c6b211f3",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "finished",
+   "counts": {
+    "scored": 1,
+    "error": 0,
+    "evidence_missing": 0
+   },
+   "llm_stats": {
+    "calls": 5,
+    "retries": 0,
+    "vision_calls": 1,
+    "vision_truncated": 0,
+    "rate_limited": 0,
+    "prompt_tokens": 3470,
+    "completion_tokens": 605
+   }
+  },
+  {
+   "started": "2026-12-11T16:22:26+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "eb524f0d0ecc56564554c0fa1de543cca4934d10-dirty",
+   "dataset_sha256": "ba01a8251def6345a6a725b1797d0a78ea113a6a3e5b670bf9cc4b9bca07adee",
+   "evidence_index_sha256": "a9ac5d6f970b358db92b8920e2812984a3d899d74c48e2ff04b473d5df23f517",
+   "evidence_mode": "cache",
+   "subset_file": "d2_rest_partB.json",
+   "subset_sha256": "221ab46c85527605b268786e1e6e6e15e588c7212575dc1e71d3e3250e1982dd",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "finished",
+   "counts": {
+    "scored": 52,
+    "error": 1,
+    "evidence_missing": 2
+   },
+   "llm_stats": {
+    "calls": 288,
+    "retries": 74,
+    "vision_calls": 21,
+    "vision_truncated": 0,
+    "rate_limited": 0,
+    "prompt_tokens": 171246,
+    "completion_tokens": 25248
+   }
+  },
+  {
+   "started": "2026-12-11T18:03:01+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "3ccd6bd680c4e9716d36cce0d51ad28137096b1e-dirty",
+   "dataset_sha256": "ba01a8251def6345a6a725b1797d0a78ea113a6a3e5b670bf9cc4b9bca07adee",
+   "evidence_index_sha256": "a9ac5d6f970b358db92b8920e2812984a3d899d74c48e2ff04b473d5df23f517",
+   "evidence_mode": "cache",
+   "subset_file": "d2_last_partD.json",
+   "subset_sha256": "dfb6b849849770f53ea3047ed125d20f574c6651444ddb73150a93f0b54dba20",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "finished",
+   "counts": {
+    "scored": 28,
+    "error": 0,
+    "evidence_missing": 0
+   },
+   "llm_stats": {
+    "calls": 124,
+    "retries": 12,
+    "vision_calls": 12,
+    "vision_truncated": 0,
+    "rate_limited": 0,
+    "prompt_tokens": 90037,
+    "completion_tokens": 13173
+   }
+  },
+  {
+   "started": "2026-12-11T18:02:45+0700",
+   "model": "gemini-3.5-flash-lite",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "3ccd6bd680c4e9716d36cce0d51ad28137096b1e-dirty",
+   "dataset_sha256": "ba01a8251def6345a6a725b1797d0a78ea113a6a3e5b670bf9cc4b9bca07adee",
+   "evidence_index_sha256": "a9ac5d6f970b358db92b8920e2812984a3d899d74c48e2ff04b473d5df23f517",
+   "evidence_mode": "cache",
+   "subset_file": "d2_last_partE.json",
+   "subset_sha256": "50eb45d989a332cfc6e695252172b35b5612b3df8a0a20a454118767af6d1b3c",
+   "rpm": 5.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "finished",
+   "counts": {
+    "scored": 27,
+    "error": 0,
+    "evidence_missing": 0
+   },
+   "llm_stats": {
+    "calls": 118,
+    "retries": 14,
+    "vision_calls": 8,
+    "vision_truncated": 0,
+    "rate_limited": 0,
+    "prompt_tokens": 67912,
+    "completion_tokens": 12053
+   }
+  }
+ ]
+}
