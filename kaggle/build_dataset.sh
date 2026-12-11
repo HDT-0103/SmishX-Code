@@ -10,6 +10,7 @@ rm -rf "$B" && mkdir -p "$B"/{data,experiments,scripts}
 # No crawler: model runs on Kaggle use pre-collected evidence and never open URLs
 cp main.py config.py requirements.txt "$B"/
 cp data/dataset.csv "$B"/data/
+[ -f data/D2_dataset.csv ] && cp data/D2_dataset.csv "$B"/data/   # independent dataset (Lab 03 D2)
 cp experiments/run_benchmark.py experiments/evaluate.py experiments/llm_guard.py "$B"/experiments/
 cp scripts/collect_evidence.py "$B"/scripts/  # URL pattern used by run_benchmark
 cat > "$B"/dataset-metadata.json <<EOF

@@ -18,13 +18,14 @@ HERE = Path(__file__).resolve().parent
 CELLS = [
     ("md", """# SmishX offline benchmark: {MODEL}
 
-Runs the SmishX pipeline (prompts unchanged) with **{MODEL}** over the 1,200-message dataset.
+Runs the SmishX pipeline (prompts unchanged) with **{MODEL}** over `{DATASET}`.
 All web evidence (redirects, page text, WHOIS, screenshots) is read from the private dataset
-`{user}/smishx-evidence`, collected beforehand on a local machine. **This notebook makes no
+`{EVIDENCE_DS}`, collected beforehand on a local machine. **This notebook makes no
 request to any URL from the dataset**; internet is used only to install Ollama and pull the model."""),
     ("code", """MODEL = "{MODEL}"
 START = {START}                # first dataset row (0-based)
 LIMIT = {LIMIT}                # rows to run (None = all)
+DATASET = "{DATASET}"          # path inside the code dataset
 WORKERS_PER_GPU = 3            # parallel requests per Ollama server
 CONTEXT_LENGTH = 8192
 TIME_BUDGET_HOURS = 11.0       # sessions stop at 12 h"""),
@@ -72,7 +73,7 @@ for k in range(N):
     out = f'{RESULTS}/{SAFE}.shard{k}.jsonl'
     cmd = ['python', 'experiments/run_benchmark.py', '--model', MODEL,
            '--base-url', f'http://127.0.0.1:{PORTS[k % len(PORTS)]}/v1',
-           '--evidence-dir', EVIDENCE, '--out', out, '--workdir', f'/kaggle/working/analysis/{SAFE}',
+           '--dataset', DATASET, '--evidence-dir', EVIDENCE, '--out', out, '--workdir', f'/kaggle/working/analysis/{SAFE}',
            '--shard', str(k), '--num-shards', str(N), '--start', str(START),
            '--time-budget-hours', str(TIME_BUDGET_HOURS)]
     if LIMIT:
@@ -91,7 +92,10 @@ while any(p.poll() is None for p in runs):
     peak = int(peak) // 2**20 if peak.isdigit() else peak
     print(time.strftime('%H:%M'), 'done', count(), '| ram MB', used, '| cgroup peak MB', peak, flush=True)
 print('finished', count(), [p.returncode for p in runs])"""),
-    ("code", """!python experiments/evaluate.py {RESULTS}/*.jsonl | tee {RESULTS}/metrics.txt"""),
+    ("code", """# evaluate.py knows only the D1 labels (legitimate/spam/smishing); D2 is scored locally
+# with scripts/check_report_inputs.py
+if DATASET.endswith('data/dataset.csv'):
+    !python experiments/evaluate.py {RESULTS}/*.jsonl | tee {RESULTS}/metrics.txt"""),
     ("code", """# Keep analysis JSON (prompts, evidence, explanations); drop copied screenshots
 !cd /kaggle/working && tar --exclude='*.png' -czf results/analysis_json.tar.gz analysis && rm -rf analysis
 !ls -la /kaggle/working/results"""),
@@ -105,12 +109,17 @@ def main():
     ap.add_argument("--slug", required=True)
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--dataset", default="data/dataset.csv", help="CSV path inside the code dataset")
+    ap.add_argument("--evidence-dataset", default=None, help="Kaggle dataset with the evidence "
+                    "(default <user>/smishx-evidence)")
     args = ap.parse_args()
 
+    evidence_ds = args.evidence_dataset or f"{args.user}/smishx-evidence"
     cells = []
     for kind, src in CELLS:
         src = (src.replace("{user}", args.user).replace("{MODEL}", args.model)
-               .replace("{START}", str(args.start)).replace("{LIMIT}", str(args.limit)))
+               .replace("{START}", str(args.start)).replace("{LIMIT}", str(args.limit))
+               .replace("{DATASET}", args.dataset).replace("{EVIDENCE_DS}", evidence_ds))
         cell = {"cell_type": "markdown" if kind == "md" else "code", "metadata": {},
                 "source": src.splitlines(keepends=True)}
         if kind == "code":
@@ -126,7 +135,7 @@ def main():
         "id": f"{args.user}/{args.slug}", "title": args.slug, "code_file": f"{args.slug}.ipynb",
         "language": "python", "kernel_type": "notebook", "is_private": True,
         "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
-        "dataset_sources": [f"{args.user}/smishx-code", f"{args.user}/smishx-evidence"],
+        "dataset_sources": [f"{args.user}/smishx-code", evidence_ds],
         "kernel_sources": [], "competition_sources": [],
     }
     (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")

@@ -1,0 +1,4 @@
+id,SMS,label,if_URL,if_phone,source,collected_date,annotator_1,annotator_2,notes
+EXAMPLE_VN001,"[NAME] oi, tai khoan cua ban bi khoa, xac minh tai http://example-bad.test",scam,1,0,self_collected,2026-12-01,scam,scam,
+EXAMPLE_VN002,"Ma OTP cua ban la [OTP]. Khong chia se ma nay.",safe,0,0,self_collected,2026-12-01,safe,safe,
+EXAMPLE_VN003,"Uu dai 50% goi cuoc data, soan DK gui 9xxx",advertisement,0,0,self_collected,2026-12-01,advertisement,advertisement,

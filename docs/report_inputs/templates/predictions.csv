@@ -1,0 +1,4 @@
+idx,label,model,SMS,category,brief_reason,detection_failed,user_friendly_output,error,seconds
+EXAMPLE_0,legitimate,qwen3-vl:8b-instruct,"Your OTP is [OTP]. Do not share it.",false,"Standard OTP notice with no link or request.",false,"This message is safe...",,12.4
+EXAMPLE_1,smishing,qwen3-vl:8b-instruct,"Your parcel is held. Pay fee at http://example-bad.test",true,"Unknown domain, urgent fee request.",false,"This message is a scam...",,35.0
+EXAMPLE_2,spam,qwen3-vl:8b-instruct,"Big sale 50% today...",,,,"",timeout after 300s,300.0

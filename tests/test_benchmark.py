@@ -245,3 +245,25 @@ def test_full_subset_run_with_quota_stop_and_resume(llm, tmp_path, subset):
     cfg = json.loads((tmp_path / "model-a.run_config.json").read_text(encoding="utf-8"))
     assert cfg["comparable_to_paper"] is False and len(cfg["sessions"]) >= 1
     assert "test-key" not in json.dumps(cfg)
+
+
+def test_dataset_with_ids_is_keyed_by_id(llm, tmp_path):
+    """D2: utf-8 BOM, idx-file by id, resume by id even if the row order changes."""
+    data, ids = tmp_path / "d2.csv", tmp_path / "ids.json"
+
+    def write(rows):
+        with open(data, "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["id", "SMS", "label", "if_URL"])
+            w.writerows(rows)
+
+    rows = [["VN001", "xin chao", "safe", "0"], ["VN002", "khuyen mai", "advertisement", "0"]]
+    ids.write_text(json.dumps({"ids": ["VN002"]}), encoding="utf-8")
+    out = tmp_path / "out.jsonl"
+    argv = ["--model", "model-a", "--base-url", BASE_URL, "--dataset", str(data), "--out", str(out),
+            "--workdir", str(tmp_path / "work"), "--only-no-url", "--idx-file", str(ids)]
+    write(rows)
+    assert run_benchmark.main(argv) == 0
+    write(rows[::-1])
+    assert run_benchmark.main(argv) == 0
+    assert [(r["id"], r["label"]) for r in records(out)] == [("VN002", "advertisement")]

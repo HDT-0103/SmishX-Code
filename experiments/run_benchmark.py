@@ -42,8 +42,13 @@ def is_set(value):
     return bool(value) and not str(value).startswith("your_")
 
 
+def row_key(rec, idx):
+    """Datasets with their own `id` column (D2) are keyed by it, others by row number."""
+    return rec.get("id") or idx
+
+
 def load_done(path, model, evidence_sha=None):
-    """Indices that need no further run for this model. Errors are not done. A message
+    """Keys (id or index) that need no further run for this model. Errors are not done. A message
     marked evidence_missing stays skipped only while the evidence index is unchanged."""
     done = set()
     if path.exists():
@@ -55,9 +60,9 @@ def load_done(path, model, evidence_sha=None):
                         continue
                     if rec.get("evidence_missing"):
                         if rec.get("evidence_sha") == evidence_sha:
-                            done.add(rec["idx"])
+                            done.add(row_key(rec, rec["idx"]))
                     elif not rec.get("error") and to_bool(rec.get("category")) is not None:
-                        done.add(rec["idx"])
+                        done.add(row_key(rec, rec["idx"]))
                 except (ValueError, KeyError):
                     pass
     return done
@@ -212,11 +217,16 @@ def main(argv=None):
     guard = GuardedLLM(rpm=args.rpm, max_retries=args.max_retries)
     guard.attach(detector)
 
-    with open(args.dataset, encoding="utf-8") as f:
+    with open(args.dataset, encoding="utf-8-sig") as f:  # -sig: tolerate a BOM (Excel exports)
         rows = list(csv.DictReader(f))
     if args.idx_file:
         with open(args.idx_file, encoding="utf-8") as f:
-            selected = json.load(f)["idx"]
+            subset = json.load(f)
+        if "ids" in subset:  # subsets of datasets with an `id` column (D2)
+            position = {r["id"]: i for i, r in enumerate(rows)}
+            selected = [position[x] for x in subset["ids"]]
+        else:
+            selected = subset["idx"]
     else:
         selected = list(range(len(rows)))
     if args.only_no_url:
@@ -229,7 +239,7 @@ def main(argv=None):
     done = set()
     for f in {out, out.parent / f"{safe}.jsonl", *out.parent.glob(f"{safe}.shard*.jsonl")}:
         done |= load_done(f, args.model, evidence_sha)
-    todo = [i for i in selected if i not in done and i % args.num_shards == args.shard]
+    todo = [i for i in selected if row_key(rows[i], i) not in done and i % args.num_shards == args.shard]
 
     session = {
         "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
@@ -259,7 +269,7 @@ def main(argv=None):
     elif not is_set(config.jina_api_key):
         print("[info] No Jina key -> using keyless r.jina.ai (rate-limited)")
     print(f"shard={args.shard}/{args.num_shards} model={args.model} base_url={public_url(args.base_url)} "
-          f"selected={len(selected)} todo={len(todo)} already_done={len(done & set(selected))} "
+          f"selected={len(selected)} todo={len(todo)} already_done={len(done & {row_key(rows[i], i) for i in selected})} "
           f"screenshot={not args.no_screenshot} brand_search={brand_search}", flush=True)
 
     def save(rec):
@@ -277,6 +287,8 @@ def main(argv=None):
                 break
             row = rows[i]
             rec = {"idx": i, "label": row["label"], "model": args.model, "SMS": row["SMS"]}
+            if row.get("id"):
+                rec["id"] = row["id"]
 
             def mark_missing(urls):
                 rec.update({"category": None, "error": None, "evidence_missing": True,

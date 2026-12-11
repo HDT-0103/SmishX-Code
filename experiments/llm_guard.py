@@ -82,6 +82,7 @@ class GuardedLLM:
         self.bucket = TokenBucket(rpm, clock=clock, sleep=sleep)
         self.max_retries, self.sleep = max_retries, sleep
         self.stats = {"calls": 0, "retries": 0, "vision_calls": 0, "vision_truncated": 0,
+                      "rate_limited": 0,
                       "prompt_tokens": 0, "completion_tokens": 0}
 
     def attach(self, detector):
@@ -105,6 +106,7 @@ class GuardedLLM:
             try:
                 response = real(**kwargs)
             except openai.RateLimitError as e:
+                self.stats["rate_limited"] += 1
                 asked = retry_delay(e)
                 if is_daily_quota(e) or (asked or 0) > MAX_WAIT_S or attempt == self.max_retries:
                     raise QuotaExhausted(f"429: {e}"[:500]) from None
