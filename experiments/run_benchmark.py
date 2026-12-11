@@ -162,6 +162,47 @@ def write_run_config(path, session):
                                indent=1, ensure_ascii=False), encoding="utf-8")
 
 
+def select_rows(args, rows):
+    """Row numbers to run: --idx-file (or all rows), then --only-no-url, then --start/--limit."""
+    if args.idx_file:
+        with open(args.idx_file, encoding="utf-8") as f:
+            subset = json.load(f)
+        if "ids" in subset:  # subsets of datasets with an `id` column (D2)
+            position = {r["id"]: i for i, r in enumerate(rows)}
+            selected = [position[x] for x in subset["ids"]]
+        else:
+            selected = subset["idx"]
+    else:
+        selected = list(range(len(rows)))
+    if args.only_no_url:
+        selected = [i for i in selected if not has_url(rows[i])]
+    end = None if args.limit is None else args.start + args.limit
+    return selected[args.start:end]
+
+
+def build_session(args, offline, brand_search, evidence_sha):
+    """Settings of this run, as written to run_config.json."""
+    return {
+        "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "model": args.model,
+        "base_url": public_url(args.base_url),
+        "params": {"temperature": "not set (provider default)",
+                   "max_tokens": {"screenshot_description": 300, "other_calls": "not set"},
+                   "response_format": "json_object as in main.py"},
+        "git_commit": git_commit(),
+        "dataset_sha256": sha256(args.dataset),
+        "evidence_index_sha256": evidence_sha,
+        "evidence_mode": "cache" if args.evidence_dir else "no_url_only" if offline else "live",
+        "subset_file": Path(args.idx_file).name if args.idx_file else None,
+        "subset_sha256": sha256(args.idx_file) if args.idx_file else None,
+        "rpm": args.rpm,
+        "max_retries": args.max_retries,
+        "screenshot": not args.no_screenshot,
+        "brand_search": brand_search,
+        "comparable_to_paper": False,
+    }
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):  # Vietnamese messages on a Windows console
@@ -220,20 +261,7 @@ def main(argv=None):
 
     with open(args.dataset, encoding="utf-8-sig") as f:  # -sig: tolerate a BOM (Excel exports)
         rows = list(csv.DictReader(f))
-    if args.idx_file:
-        with open(args.idx_file, encoding="utf-8") as f:
-            subset = json.load(f)
-        if "ids" in subset:  # subsets of datasets with an `id` column (D2)
-            position = {r["id"]: i for i, r in enumerate(rows)}
-            selected = [position[x] for x in subset["ids"]]
-        else:
-            selected = subset["idx"]
-    else:
-        selected = list(range(len(rows)))
-    if args.only_no_url:
-        selected = [i for i in selected if not has_url(rows[i])]
-    end = None if args.limit is None else args.start + args.limit
-    selected = selected[args.start:end]
+    selected = select_rows(args, rows)
 
     evidence_sha = sha256(Path(args.evidence_dir) / "index.json") if args.evidence_dir else None
     # Results of this model: the output file, plus the default and shard files next to it
@@ -242,25 +270,7 @@ def main(argv=None):
         done |= load_done(f, args.model, evidence_sha)
     todo = [i for i in selected if row_key(rows[i], i) not in done and i % args.num_shards == args.shard]
 
-    session = {
-        "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "model": args.model,
-        "base_url": public_url(args.base_url),
-        "params": {"temperature": "not set (provider default)",
-                   "max_tokens": {"screenshot_description": 300, "other_calls": "not set"},
-                   "response_format": "json_object as in main.py"},
-        "git_commit": git_commit(),
-        "dataset_sha256": sha256(args.dataset),
-        "evidence_index_sha256": evidence_sha,
-        "evidence_mode": "cache" if args.evidence_dir else "no_url_only" if offline else "live",
-        "subset_file": Path(args.idx_file).name if args.idx_file else None,
-        "subset_sha256": sha256(args.idx_file) if args.idx_file else None,
-        "rpm": args.rpm,
-        "max_retries": args.max_retries,
-        "screenshot": not args.no_screenshot,
-        "brand_search": brand_search,
-        "comparable_to_paper": False,
-    }
+    session = build_session(args, offline, brand_search, evidence_sha)
     config_path = out.with_name(out.stem + ".run_config.json")
 
     restore = None

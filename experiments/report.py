@@ -72,14 +72,8 @@ def read(patterns):
     return load(paths)
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser()
-    ap.add_argument("files", nargs="+")
-    ap.add_argument("--idx-file", default=None, help="Score only these rows")
-    ap.add_argument("--match", nargs="+", default=None,
-                    help="Score only rows that were scored successfully in these result files")
-    args = ap.parse_args(argv)
-
+def wanted_rows(args):
+    """Rows to score from --idx-file and --match (None = every row in the files)."""
     wanted = None
     if args.idx_file:
         with open(args.idx_file, encoding="utf-8") as f:
@@ -90,6 +84,18 @@ def main(argv=None):
                   and to_bool(r.get("category")) is not None}
         wanted = scored if wanted is None else wanted & scored
         print(f"matched rows: {len(wanted)}")
+    return wanted
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("files", nargs="+")
+    ap.add_argument("--idx-file", default=None, help="Score only these rows")
+    ap.add_argument("--match", nargs="+", default=None,
+                    help="Score only rows that were scored successfully in these result files")
+    args = ap.parse_args(argv)
+
+    wanted = wanted_rows(args)
     for model, recs in read(args.files).items():
         show(model, summarize(recs, wanted))
 
