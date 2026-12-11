@@ -16,7 +16,7 @@ Các file output nằm trong `experiments/results/d2/`. Mỗi phần chạy các
 
 ## Chạy phần B hoặc C (PowerShell, tại gốc repo)
 
-`git pull` trước. Lệnh dưới là cho phần B. Với phần C: đổi cả 3 chỗ `partB` thành `partC` và dùng key 3.
+Máy khác thì `git pull` trước. Lệnh dưới là cho phần B. Với phần C: đổi cả 3 chỗ `partB` thành `partC` và dùng key 3.
 
 Cần có `evidence_d2/` (không nằm trong git). Đặt key của phần đó vào biến môi trường của phiên đó; biến này được ưu tiên hơn `.env`. Không in và không commit key.
 
@@ -32,7 +32,7 @@ $env:LLM_API_KEY = '<key của phần này>'
 - Chỉ chạy đúng một phần được giao (B hoặc C). Không ghi vào `gemini-3.5-flash-lite_D2.jsonl` trong lúc phần A đang chạy.
 - Không thay thế tin lỗi hoặc `evidence_missing`.
 - Không dừng tiến trình không do mình khởi chạy.
-- Chạy xong: `git pull --rebase`, rồi commit/push file `_D2_part<B|C>.jsonl` (quét key trước, không stage `evidence_d2/`, `.env`, log, `_analysis*`).
+- Nếu chung thư mục repo với phiên chính (3 terminal trên một máy): **không chạy lệnh git nào** (không pull, switch, commit, push); phiên chính commit giúp. Nếu ở máy khác: `git pull --rebase` rồi commit/push file `_D2_part<B|C>.jsonl` (quét key trước, không stage `evidence_d2/`, `.env`, log, `_analysis*`).
 
 ## Gộp và tính metric (sau khi cả A, B và C xong)
 
