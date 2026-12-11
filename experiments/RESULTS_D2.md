@@ -91,4 +91,6 @@ Sai thêm ở phương án B: 82 tin advertisement bị gắn malicious (VN002, 
 - Nhãn D2 chưa Approved. Mỗi tin chấm một lần.
 
 ## Mốc trước (đã được thay thế)
+File clean của n=119 và n=230 đã bỏ khỏi `son-final`, còn trong lịch sử nhánh `d2-gemini`.
+
 Pilot n=29: A accuracy 89,66. Mẫu cân bằng n=119: A accuracy 89,08, B 63,87. n=230: A accuracy 87,83, B 64,35.

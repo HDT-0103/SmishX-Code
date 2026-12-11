@@ -216,3 +216,46 @@ If using this implementation or reproduction materials, please cite the original
   publisher = {USENIX Association}
 }
 ```
+
+---
+
+## 9. Gemini rerun (nhánh `son-final`)
+
+Model `gemini-3.5-flash-lite`, cached evidence. **KHÔNG so sánh trực tiếp với paper.** Nhãn D2 chưa Approved.
+
+| Tập | n | TP/FP/TN/FN | Báo cáo |
+|---|---:|---|---|
+| D1 | 215/1200 | 99/2/111/3 | `experiments/RESULTS_gemini.md` |
+| D2, scam + advertisement positive | 285/300 | 168/14/84/19 | `experiments/RESULTS_D2.md` |
+| D2, chỉ scam positive | 285/300 | 86/96/101/2 | `experiments/RESULTS_D2.md` |
+
+### Cấu trúc
+- `experiments/run_benchmark.py`, `llm_guard.py`: chạy benchmark (throttle, retry, resume).
+- `experiments/report.py`: metric D1. `scripts/check_report_inputs.py`: metric D2.
+- `experiments/subsets/`: danh sách tin của từng đợt chạy.
+- `experiments/results/`: jsonl, run_config, `KET_QUA_THUC_NGHIEM_final.csv`.
+- `docs/RUN_GEMINI.md`, `walkthrough/`: hướng dẫn.
+
+### Cách tái lập
+Đặt `LLM_API_KEY`, `LLM_BASE_URL` trong `.env` (xem `docs/RUN_GEMINI.md`). Thư mục evidence không nằm trong git.
+
+```bash
+python experiments/run_benchmark.py --model gemini-3.5-flash-lite --dataset data/dataset.csv \
+  --evidence-dir <evidence_D1> --idx-file experiments/subsets/stratified_120.json --out <D1.jsonl> --workdir <D1_work> --rpm 5
+# chạy tiếp với --idx-file experiments/subsets/stratified_ext100.json, cùng --out
+python experiments/run_benchmark.py --model gemini-3.5-flash-lite --dataset data/D2_dataset.csv \
+  --evidence-dir evidence_d2 --out <D2.jsonl> --workdir <D2_work> --rpm 5
+python experiments/report.py experiments/results/gemini-3.5-flash-lite_D1_full_subset215_clean.jsonl
+```
+
+Metric D2: chép `data/D2_dataset.csv` và file `..._D2_all285_clean.jsonl` (đổi tên `D2__gemini-3.5-flash-lite__full.jsonl`) vào một thư mục rồi chạy `python scripts/check_report_inputs.py <thư mục>`.
+
+### Các nhánh
+| Nhánh | Nội dung |
+|---|---|
+| `son-learn` | chạy D1 |
+| `d2-gemini` | chạy D2, lịch sử các đợt |
+| `cleanup` | code đã dọn |
+| `son-final` | `cleanup` + `d2-gemini`, bỏ file dư thừa |
+
+Commit: SHA_PLACEHOLDER
