@@ -6,15 +6,18 @@ Nhánh `d2-gemini`. Model `gemini-3.5-flash-lite`, 5 RPM, prompt và tham số g
 
 | Phần | Số tin | File idx | Ai chạy | Output |
 |---|---:|---|---|---|
-| Đã chạy | 4 (VN109, VN224, VN219, VN208) | (nằm trong `d2_batch2_50.json`) | phiên chính, xong | `gemini-3.5-flash-lite_D2.jsonl` |
-| A | 23 | `experiments/subsets/d2_batch2_partA.json` | phiên chính, **đã khởi chạy** (key 1). KHÔNG chạy lại | `gemini-3.5-flash-lite_D2.jsonl` |
-| B | 23 | `experiments/subsets/d2_batch2_partB.json` | **CHƯA chạy**, dành cho phiên phụ (key 2) | `gemini-3.5-flash-lite_D2_partB.jsonl` |
+| Đã chạy | 5 (VN109, VN224, VN219, VN208, VN222) | (nằm trong `d2_batch2_50.json`) | phiên chính, xong | `gemini-3.5-flash-lite_D2.jsonl` |
+| A | 15 | `experiments/subsets/d2_batch2_partA.json` | phiên chính, **đã khởi chạy** (key 1). KHÔNG chạy lại | `gemini-3.5-flash-lite_D2.jsonl` |
+| B | 15 | `experiments/subsets/d2_batch2_partB.json` | **CHƯA chạy**, phiên phụ 1 (key 2) | `gemini-3.5-flash-lite_D2_partB.jsonl` |
+| C | 15 | `experiments/subsets/d2_batch2_partC.json` | **CHƯA chạy**, phiên phụ 2 (key 3) | `gemini-3.5-flash-lite_D2_partC.jsonl` |
 
 Các file output nằm trong `experiments/results/d2/`.
 
-## Chạy phần B (PowerShell, tại gốc repo)
+## Chạy phần B hoặc C (PowerShell, tại gốc repo)
 
-Cần có `evidence_d2/` (không nằm trong git). Đặt key 2 vào biến môi trường của phiên đó; biến này được ưu tiên hơn `.env`. Không in và không commit key.
+Lệnh dưới là cho phần B. Với phần C: đổi cả 3 chỗ `partB` thành `partC` và dùng key 3.
+
+Cần có `evidence_d2/` (không nằm trong git). Đặt key của phần đó vào biến môi trường của phiên đó; biến này được ưu tiên hơn `.env`. Không in và không commit key.
 
 ```powershell
 $env:LLM_API_KEY = '<key 2>'
@@ -25,11 +28,11 @@ $env:LLM_API_KEY = '<key 2>'
 
 ## Quy tắc cho phiên phụ
 
-- Chỉ chạy phần B. Không ghi vào `gemini-3.5-flash-lite_D2.jsonl` trong lúc phần A đang chạy.
+- Chỉ chạy đúng một phần được giao (B hoặc C). Không ghi vào `gemini-3.5-flash-lite_D2.jsonl` trong lúc phần A đang chạy.
 - Không thay thế tin lỗi hoặc `evidence_missing`.
 - Không dừng tiến trình không do mình khởi chạy.
-- Chạy xong: commit/push file `_D2_partB.jsonl` (quét key trước, không stage `evidence_d2/`, `.env`, log, `_analysis*`).
+- Chạy xong: `git pull --rebase`, rồi commit/push file `_D2_part<B|C>.jsonl` (quét key trước, không stage `evidence_d2/`, `.env`, log, `_analysis*`).
 
-## Gộp và tính metric (sau khi cả A và B xong)
+## Gộp và tính metric (sau khi cả A, B và C xong)
 
-Nối `_D2_partB.jsonl` với `_D2.jsonl`, lấy mỗi id một dòng chấm được thành `gemini-3.5-flash-lite_D2_cumulativeN_clean.jsonl`, rồi tính bằng `scripts/check_report_inputs.py` và cập nhật `experiments/RESULTS_D2.md`, ghi rõ "gồm batch2 (50 tin, seed 44) thêm vào mẫu cân bằng ban đầu; không còn cân bằng chính xác".
+Nối `_D2_partB.jsonl`, `_D2_partC.jsonl` với `_D2.jsonl`, lấy mỗi id một dòng chấm được thành `gemini-3.5-flash-lite_D2_cumulativeN_clean.jsonl`, rồi tính bằng `scripts/check_report_inputs.py` và cập nhật `experiments/RESULTS_D2.md`, ghi rõ "gồm batch2 (50 tin, seed 44) thêm vào mẫu cân bằng ban đầu; không còn cân bằng chính xác".
