@@ -1,0 +1,81 @@
+{
+ "started": "2026-12-11T12:01:06+0700",
+ "model": "gemini-3.5-flash",
+ "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+ "params": {
+  "temperature": "not set (provider default)",
+  "max_tokens": {
+   "screenshot_description": 300,
+   "other_calls": "not set"
+  },
+  "response_format": "json_object as in main.py"
+ },
+ "git_commit": "f7a4eb6a3365e86a2b486c5a9184635a849be0bb-dirty",
+ "dataset_sha256": "8d65e373b17477c34e8f1c619e6f59d249e8fca21276cabdd03a55d11a469285",
+ "evidence_index_sha256": "8d295cfb5c4bfa1afdcef782490230da09693db93f33191d84927e55f5b84e0e",
+ "evidence_mode": "cache",
+ "subset_file": "flash_pilot_12.json",
+ "subset_sha256": "8e53b7bbc872a30f272566c13798ee21a61ec6e8a6a7563ad23298c3b4e03840",
+ "rpm": 3.0,
+ "max_retries": 5,
+ "screenshot": true,
+ "brand_search": false,
+ "comparable_to_paper": false,
+ "outcome": "quota",
+ "counts": {
+  "scored": 4,
+  "error": 1,
+  "evidence_missing": 0
+ },
+ "llm_stats": {
+  "calls": 20,
+  "retries": 0,
+  "vision_calls": 2,
+  "vision_truncated": 2,
+  "prompt_tokens": 15700,
+  "completion_tokens": 1638
+ },
+ "vision_max_tokens_note": "2/2 screenshot descriptions hit max_tokens=300; suggestion: 1024 (not applied)",
+ "changed_between_sessions": [],
+ "sessions": [
+  {
+   "started": "2026-12-11T12:01:06+0700",
+   "model": "gemini-3.5-flash",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "params": {
+    "temperature": "not set (provider default)",
+    "max_tokens": {
+     "screenshot_description": 300,
+     "other_calls": "not set"
+    },
+    "response_format": "json_object as in main.py"
+   },
+   "git_commit": "f7a4eb6a3365e86a2b486c5a9184635a849be0bb-dirty",
+   "dataset_sha256": "8d65e373b17477c34e8f1c619e6f59d249e8fca21276cabdd03a55d11a469285",
+   "evidence_index_sha256": "8d295cfb5c4bfa1afdcef782490230da09693db93f33191d84927e55f5b84e0e",
+   "evidence_mode": "cache",
+   "subset_file": "flash_pilot_12.json",
+   "subset_sha256": "8e53b7bbc872a30f272566c13798ee21a61ec6e8a6a7563ad23298c3b4e03840",
+   "rpm": 3.0,
+   "max_retries": 5,
+   "screenshot": true,
+   "brand_search": false,
+   "comparable_to_paper": false,
+   "outcome": "quota",
+   "counts": {
+    "scored": 4,
+    "error": 1,
+    "evidence_missing": 0
+   },
+   "llm_stats": {
+    "calls": 20,
+    "retries": 0,
+    "vision_calls": 2,
+    "vision_truncated": 2,
+    "prompt_tokens": 15700,
+    "completion_tokens": 1638
+   },
+   "vision_max_tokens_note": "2/2 screenshot descriptions hit max_tokens=300; suggestion: 1024 (not applied)"
+  }
+ ]
+}

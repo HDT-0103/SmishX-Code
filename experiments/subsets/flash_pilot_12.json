@@ -1,0 +1,1 @@
+{"n": 12, "seed": 44, "note": "purposive: 5 flash-lite errors first, then 7 random (3 legit, 2 spam, 2 smishing) from the 215 scored", "labels": {"legitimate": 5, "spam": 5, "smishing": 2}, "with_url": 8, "idx": [725, 352, 889, 1030, 855, 1076, 811, 679, 931, 233, 369, 348]}
