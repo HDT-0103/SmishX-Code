@@ -57,3 +57,8 @@ $PY experiments/report.py ~/Downloads/gemma3_12b.jsonl ~/Downloads/qwen3-vl_8b-i
 
 ## Mô tả ảnh (`max_tokens=300`)
 Kiểm trên 3 call ảnh của walkthrough (`gemini-3.5-flash-lite`, ảnh placeholder đơn giản): đều `finish_reason=stop`, 99–147 token, không rỗng. **Chưa đề xuất đổi.** Ảnh chụp thật nhiều chữ hơn: xem `llm_stats.vision_truncated` trong run_config; nếu > 0, file sẽ ghi đề xuất 1024 (không tự đổi). Câu trả lời rỗng được tính là lỗi.
+
+## D1 và D2: dùng `--out` và `--workdir` riêng
+
+Tên mặc định của file kết quả và thư mục phân tích chỉ theo model. `report.py`/`evaluate.py` gộp theo `idx`,
+thư mục phân tích cũng đặt theo `idx`, nên chạy D2 mà không đặt riêng sẽ đè lên D1.

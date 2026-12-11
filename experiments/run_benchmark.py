@@ -11,6 +11,8 @@ Example (local Ollama):
     python experiments/run_benchmark.py --model gemma3:4b --limit 5
 """
 
+from __future__ import annotations
+
 import argparse
 import csv
 import hashlib
@@ -43,11 +45,13 @@ def is_set(value):
     return bool(value) and not str(value).startswith("your_")
 
 
-def row_key(rec, idx):
+def row_key(rec: dict, idx: int):
     """Datasets with their own `id` column (D2) are keyed by it, others by row number."""
     return rec.get("id") or idx
 
 
+# Resume theo (model, idx/id): một file có thể chứa nhiều model, và model này chạy xong tin nào
+# không có nghĩa model khác đã chạy tin đó. D2 dùng cột `id` nên đổi thứ tự dòng vẫn resume đúng.
 def load_done(path, model, evidence_sha=None):
     """Keys (id or index) that need no further run for this model. Errors are not done. A message
     marked evidence_missing stays skipped only while the evidence index is unchanged."""
@@ -115,6 +119,8 @@ def has_url(row):
     return str(row.get("if_URL", "")).startswith("1")
 
 
+# Tin thiếu evidence bị loại (không gọi LLM, không tính điểm): nếu vẫn chấm thì model đoán khi
+# không có nội dung trang / WHOIS, kết quả không so được với các tin đủ evidence.
 def missing_evidence(detector, row):
     """URLs of a message that have no cached evidence."""
     urls = extract_urls(row["SMS"])
@@ -123,7 +129,7 @@ def missing_evidence(detector, row):
     return [u for u in urls if detector.url_key(u) not in detector.evidence]
 
 
-def sha256(path):
+def sha256(path) -> str | None:
     path = Path(path)
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
 
@@ -162,7 +168,7 @@ def write_run_config(path, session):
                                indent=1, ensure_ascii=False), encoding="utf-8")
 
 
-def select_rows(args, rows):
+def select_rows(args: argparse.Namespace, rows: list[dict]) -> list[int]:
     """Row numbers to run: --idx-file (or all rows), then --only-no-url, then --start/--limit."""
     if args.idx_file:
         with open(args.idx_file, encoding="utf-8") as f:
@@ -180,7 +186,8 @@ def select_rows(args, rows):
     return selected[args.start:end]
 
 
-def build_session(args, offline, brand_search, evidence_sha):
+def build_session(args: argparse.Namespace, offline: bool, brand_search: bool,
+                  evidence_sha: str | None) -> dict:
     """Settings of this run, as written to run_config.json."""
     return {
         "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
@@ -234,6 +241,8 @@ def main(argv=None):
     if args.idx_file and not (args.evidence_dir or args.only_no_url):
         ap.error("--idx-file needs --evidence-dir or --only-no-url (it never fetches URLs live)")
 
+    # D1 và D2 phải dùng --out/--workdir riêng: tên mặc định chỉ theo model, report/evaluate gộp
+    # theo idx và thư mục phân tích cũng đặt theo idx, nên chạy chung thì hai tập đè lên nhau.
     safe = re.sub(r"[^A-Za-z0-9._-]+", "_", args.model)
     out = Path(args.out or REPO_ROOT / "experiments" / "results" / f"{safe}.jsonl")
     workdir = Path(args.workdir or REPO_ROOT / "experiments" / "results" / f"{safe}_analysis")

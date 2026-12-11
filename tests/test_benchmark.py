@@ -36,6 +36,7 @@ BASE_URL = "https://llm.example.test/v1"
 
 
 def rate_limit(daily=False, delay="2s"):
+    """A Gemini-style 429 (per-day or per-minute quota)."""
     quota = "GenerateRequestsPerDayPerProjectPerModel" if daily else "GenerateRequestsPerMinute"
     body = [{"error": {"code": 429, "details": [{"quotaId": quota}, {"retryDelay": delay}]}}]
     request = httpx.Request("POST", BASE_URL + "/chat/completions")
@@ -101,6 +102,7 @@ def subset(tmp_path):
 
 
 def run(tmp_path, *extra, model="model-a", out=None):
+    """Run the benchmark offline on no-URL rows; returns (exit code, output path)."""
     out = out or tmp_path / f"{model}.jsonl"
     code = run_benchmark.main([
         "--model", model, "--base-url", BASE_URL, "--only-no-url",

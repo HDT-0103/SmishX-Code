@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 
 
-def allocate(counts, n):
+def allocate(counts: dict, n: int) -> dict:
     """Largest-remainder allocation of n over the labels."""
     total = sum(counts.values())
     exact = {k: n * v / total for k, v in counts.items()}
@@ -29,7 +29,7 @@ def allocate(counts, n):
     return share
 
 
-def make_subset(rows, n, seed, exclude=()):
+def make_subset(rows: list[dict], n: int, seed: int, exclude=()) -> list[int]:
     """Label shares follow the whole dataset; rows in `exclude` are never picked."""
     rng = random.Random(seed)
     per_label = allocate(Counter(r["label"] for r in rows), n)

@@ -7,6 +7,8 @@ detection falls back to category=True). The errors raised here derive from BaseE
 they pass through those handlers without changing main.py or its prompts.
 """
 
+from __future__ import annotations
+
 import json
 import random
 import re
@@ -22,6 +24,8 @@ DEFAULT_RPM = 0  # 0 = no limit
 DEFAULT_MAX_RETRIES = 5
 
 
+# Vì sao kế thừa BaseException: main.py bắt `except Exception` quanh các call LLM, riêng bước
+# detection trả về category=True. Nếu lỗi API là Exception thường, nó sẽ bị tính thành một dự đoán.
 class LLMError(BaseException):
     """The current message cannot be scored."""
 
@@ -35,6 +39,8 @@ class QuotaExhausted(LLMError):
 
 
 class TokenBucket:
+    """At most `rpm` calls per minute; rpm=0 disables the limit."""
+
     def __init__(self, rpm, clock=time.monotonic, sleep=time.sleep, capacity=1.0):
         self.rate = rpm / 60.0 if rpm else 0.0
         self.capacity = self.tokens = capacity
@@ -54,7 +60,7 @@ class TokenBucket:
             self.sleep((1 - self.tokens) / self.rate)
 
 
-def _error_text(e):
+def _error_text(e: Exception) -> str:
     body = getattr(e, "body", None)
     try:
         body = json.dumps(body)
@@ -63,7 +69,7 @@ def _error_text(e):
     return f"{e} {body}"
 
 
-def retry_delay(e):
+def retry_delay(e: Exception) -> float | None:
     """Seconds the server asked us to wait (Retry-After header or Gemini retryDelay)."""
     response = getattr(e, "response", None)
     value = response.headers.get("retry-after") if response is not None else None
@@ -76,11 +82,14 @@ def retry_delay(e):
     return float(match.group(1)) if match else None
 
 
-def is_daily_quota(e):
+def is_daily_quota(e: Exception) -> bool:
+    """True if the 429 is a per-day quota, so waiting a few seconds cannot help."""
     return bool(re.search(r"per[ _-]?day|insufficient_quota", _error_text(e), re.IGNORECASE))
 
 
 class GuardedLLM:
+    """Wraps detector.openai_client and counts calls, retries and tokens in `stats`."""
+
     def __init__(self, rpm=DEFAULT_RPM, max_retries=DEFAULT_MAX_RETRIES, sleep=time.sleep, clock=time.monotonic):
         self.bucket = TokenBucket(rpm, clock=clock, sleep=sleep)
         self.max_retries, self.sleep = max_retries, sleep

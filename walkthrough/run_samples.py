@@ -37,6 +37,7 @@ class LLMStop(BaseException):
 
 
 def allow_only_llm_host():
+    """Block every connection except to the LLM host, and block the crawler."""
     allowed_ips = set()
     real_getaddrinfo, real_connect = socket.getaddrinfo, socket.socket.connect
 
@@ -60,7 +61,8 @@ def allow_only_llm_host():
     subprocess.run = no_subprocess
 
 
-def record_calls(detector, log):
+def record_calls(detector, log: list):
+    """Wrap the detector's client so each LLM call is appended to `log`; any error stops the run."""
     real = detector.openai_client.chat.completions.create
 
     def create(**kwargs):

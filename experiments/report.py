@@ -19,7 +19,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from evaluate import load, to_bool  # noqa: E402
 
 
-def wilson(k, n, z=1.959964):
+def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    """Wilson score interval for k successes out of n."""
     if not n:
         return (0.0, 0.0)
     p = k / n
@@ -30,6 +31,7 @@ def wilson(k, n, z=1.959964):
 
 def summarize(recs, wanted=None):
     """recs: {idx: record}. wanted: set of rows to score (None = all in the file)."""
+    # evidence_missing và lỗi API được đếm riêng, không vào TP/FP/TN/FN: đó không phải dự đoán
     ids = set(recs) if wanted is None else set(wanted)
     counts = dict(tp=0, fp=0, tn=0, fn=0, errors=0, evidence_missing=0, not_run=0)
     for i in ids:
@@ -67,7 +69,8 @@ def show(model, summary):
     print(f"true phish/spam  {fn:10d}   {tp:10d}")
 
 
-def read(patterns):
+def read(patterns: list[str]) -> dict:
+    """Load result files (glob patterns allowed) as {model: {idx: record}}."""
     paths = [p for pat in patterns for p in (sorted(glob.glob(pat)) or [pat])]
     return load(paths)
 

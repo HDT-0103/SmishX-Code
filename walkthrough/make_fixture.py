@@ -38,6 +38,7 @@ PAGES = [
 
 
 def main():
+    """Write the fake evidence (urls/, screens/, index.json, README) into fixture_evidence/."""
     (OUT / "urls").mkdir(parents=True, exist_ok=True)
     (OUT / "screens").mkdir(exist_ok=True)
     index = {}
