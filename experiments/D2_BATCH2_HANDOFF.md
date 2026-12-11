@@ -4,7 +4,7 @@ Nhánh `d2-gemini`. Model `gemini-3.5-flash-lite`, 5 RPM, prompt và tham số g
 
 ## Cập nhật cuối (2026-12-11)
 
-A và B đã chạy xong và gộp (xem `RESULTS_D2.md`). C chưa chạy: `subsets/d2_partC_pending.json`. Bảng dưới là lúc chia.
+Đã chạy xong A, B, D, E (55 tin cuối gồm phần C và VN243). Không còn tin chờ; n=285, xem `RESULTS_D2.md`. Bảng dưới là lúc chia.
 
 ## Trạng thái lúc chia
 
