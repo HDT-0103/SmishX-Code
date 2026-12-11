@@ -1,30 +1,32 @@
-# Kết quả SmishX với Gemini (113/120 tin đã chấm)
+# Kết quả SmishX với Gemini (118/120 tin đã chấm)
 
-**Gemini gemini-3.5-flash-lite, cached evidence của Trí, n=113, KHÔNG so sánh trực tiếp với paper** (paper: GPT-4o, live tools, 1.200 tin).
+**Gemini gemini-3.5-flash-lite, cached evidence của Trí, n=118, KHÔNG so sánh trực tiếp với paper** (paper: GPT-4o, live tools, 1.200 tin).
 
-Chạy 10/12/2026, `--rpm 5`, `stratified_120`, evidence thu thập 27/11/2026. Dừng vì hết quota (exit 75). Đã ghi 116/120: 113 chấm được, 1 lỗi (idx 94, 429), 2 `evidence_missing` (idx 25, 1091), 4 chưa chạy.
+Chạy 10–11/12/2026, `--rpm 5`, `stratified_120`, evidence thu thập 27/11/2026. Ngày 10/12 dừng vì hết quota (exit 75); ngày 11/12 chạy lại idx 94 (lỗi 429) và 4 tin còn lại, không lỗi. Kết quả: 118 tin chấm được, 2 `evidence_missing` (idx 25, 1091).
 
-## Metric trên cùng 113 idx (positive = spam + smishing)
+File từng SMS: `results/gemini-3.5-flash-lite_D1_full_subset118_clean.jsonl` (118 dòng, mỗi idx một dòng; idx 94 là bản chạy lại).
+
+## Metric trên cùng 118 idx (positive = spam + smishing)
 
 | Model | accuracy [Wilson 95% CI] | precision [CI] | recall [CI] | F1 |
 |---|---|---|---|---|
-| **gemini-3.5-flash-lite** | 0.965 [0.913, 0.986] | 0.964 [0.877, 0.990] | 0.964 [0.877, 0.990] | 0.964 |
-| gemma3:12b | 0.858 [0.782, 0.911] | 0.791 [0.679, 0.871] | 0.964 [0.877, 0.990] | 0.869 |
-| qwen3-vl:8b-instruct | 0.894 [0.824, 0.938] | 0.864 [0.755, 0.930] | 0.927 [0.827, 0.971] | 0.895 |
+| **gemini-3.5-flash-lite** | 0.966 [0.916, 0.987] | 0.965 [0.881, 0.990] | 0.965 [0.881, 0.990] | 0.965 |
+| gemma3:12b | 0.848 [0.772, 0.901] | 0.775 [0.665, 0.856] | 0.965 [0.881, 0.990] | 0.859 |
+| qwen3-vl:8b-instruct | 0.890 [0.821, 0.935] | 0.855 [0.747, 0.922] | 0.930 [0.833, 0.972] | 0.891 |
 
 | Confusion matrix | TN | FP | FN | TP |
 |---|---|---|---|---|
-| Gemini | 56 | 2 | 2 | 53 |
-| Gemma | 44 | 14 | 2 | 53 |
-| Qwen | 50 | 8 | 4 | 51 |
+| Gemini | 59 | 2 | 2 | 55 |
+| Gemma | 45 | 16 | 2 | 55 |
+| Qwen | 52 | 9 | 4 | 53 |
 
 | Lỗi theo nhãn | Gemini | Gemma | Qwen |
 |---|---|---|---|
-| legitimate (58): FP | 2 | 14 | 8 |
+| legitimate (61): FP | 2 | 16 | 9 |
 | spam (32): FN | 2 | 2 | 3 |
-| smishing (23): FN | 0 | 0 | 1 |
+| smishing (25): FN | 0 | 0 | 1 |
 
-Exact McNemar (cùng idx): Gemini đúng riêng / model kia đúng riêng là 13/1 với Gemma (p=0.002), 10/2 với Qwen (p=0.039; không đạt ngưỡng 0.025 nếu hiệu chỉnh cho 2 phép so). Khác biệt chủ yếu ở FP trên tin legit. Chưa xác nhận Gemma/Qwen dùng cùng evidence, nên chưa quy được khác biệt cho model.
+Exact McNemar (cùng idx): Gemini đúng riêng / model kia đúng riêng là 15/1 với Gemma (p<0.001), 11/2 với Qwen (p=0.022; sát ngưỡng 0.025 khi hiệu chỉnh cho 2 phép so). Khác biệt chủ yếu ở FP trên tin legit. Chưa xác nhận Gemma/Qwen dùng cùng evidence, nên chưa quy được khác biệt cho model.
 
 ## Ca Gemini sai (cả 4 ca)
 
@@ -40,7 +42,7 @@ Exact McNemar (cùng idx): Gemini đúng riêng / model kia đúng riêng là 13
 - **306** URL có `jina_content` là JSON lỗi của Jina (domain không resolve 283, `tinyurl.com` bị Jina chặn 14, timeout 9). Pipeline đưa nguyên lỗi này vào bước tóm tắt.
 - **61** URL có WHOIS rỗng.
 - idx 25 bị loại vì URL Gemini trích khác cache (dự đoán trước khi loại là True trên tin legit, tức sẽ là 1 FP). idx 1091 bị loại cùng lý do (`wap. mobsi.com`).
-- Subset 113 tin, một model, một lần chạy, temperature mặc định.
+- Subset 118 tin, một model, một lần chạy, temperature mặc định.
 
 ## Chi phí
-465 request (gồm 6 retry) cho 113 tin; 288.718 prompt token, 43.620 completion token (khoảng 2.900 token mỗi tin). 24 call ảnh, 0 bị cắt ở `max_tokens=300`.
+488 request (gồm 9 retry) cho 118 tin, chưa tính 9 request của lần chạy lỗi ở idx 94 và của 2 tin bị loại (idx 25, 1091); 301.780 prompt token, 45.892 completion token (khoảng 2.900 token mỗi tin). 26 call ảnh, 0 bị cắt ở `max_tokens=300`.
