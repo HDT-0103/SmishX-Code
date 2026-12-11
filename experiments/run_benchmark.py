@@ -118,7 +118,7 @@ def main():
         evidence_dir=args.evidence_dir,
     )
 
-    with open(args.dataset, encoding="utf-8") as f:
+    with open(args.dataset, encoding="utf-8-sig") as f:  # -sig: tolerate a BOM (Excel exports)
         rows = list(csv.DictReader(f))
     end = len(rows) if args.limit is None else min(len(rows), args.start + args.limit)
     # Skip messages finished in any result file of this model (e.g. other shards or an
@@ -139,6 +139,8 @@ def main():
         print(f"start idx={i}", flush=True)
         msg_dir = workdir / str(i)
         rec = {"idx": i, "label": row["label"], "model": args.model, "SMS": row["SMS"]}
+        if row.get("id"):  # datasets with their own ids (e.g. D2_dataset.csv): keep them
+            rec["id"] = row["id"]
         t0 = time.time()
         try:
             detector.detect_sms_phishing(

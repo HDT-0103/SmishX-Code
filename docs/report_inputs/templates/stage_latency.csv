@@ -1,0 +1,5 @@
+run,idx,stage,seconds
+EXAMPLE_D1__qwen3-vl-8b-instruct__full,0,extract,3.1
+EXAMPLE_D1__qwen3-vl-8b-instruct__full,0,evidence,40.2
+EXAMPLE_D1__qwen3-vl-8b-instruct__full,0,detect,20.5
+EXAMPLE_D1__qwen3-vl-8b-instruct__full,0,explain,6.0

@@ -122,3 +122,5 @@ experiments/results/*_analysis/
 kaggle/build/
 evidence/
 evidence_collect.log
+evidence_d2/
+evidence_d2_collect.log

@@ -52,7 +52,9 @@ URL_RE = re.compile(
 COMMON_TLD = {"com", "net", "org", "info", "biz", "io", "co", "uk", "in", "us", "me", "ly", "gl",
               "link", "app", "ai", "xyz", "site", "online", "top", "club", "page", "ru", "cn",
               "de", "fr", "au", "ca", "tk", "ml", "ga", "cf", "gq", "cc", "tv", "ws", "to", "su",
-              "live", "shop", "store", "vip", "work", "click", "icu", "buzz", "life", "world"}
+              "live", "shop", "store", "vip", "work", "click", "icu", "buzz", "life", "world",
+              # common in Vietnamese SMS (D2)
+              "vn", "asia", "pro", "one", "fun", "space", "website", "today", "cyou", "sbs", "bond"}
 
 
 def extract_urls(sms):
@@ -144,7 +146,7 @@ def main():
     crawler = str(REPO / config.crawler_script)
     det = SMSPhishingDetector("unused", config.jina_api_key, "", "")
 
-    with open(args.dataset, encoding="utf-8") as f:
+    with open(args.dataset, encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     urls, per_msg = [], {}
     for i, r in enumerate(rows):

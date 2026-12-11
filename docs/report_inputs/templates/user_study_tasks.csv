@@ -1,0 +1,3 @@
+participant_id,condition,condition_order,task_id,sms_id,true_label,ai_prediction,user_answer,correct,decision_time_s,confidence_1_5
+EXAMPLE_P01,label_only,1,1,VN001,scam,scam,scam,1,14.2,4
+EXAMPLE_P01,explanation,2,7,VN015,safe,scam,safe,1,22.0,3

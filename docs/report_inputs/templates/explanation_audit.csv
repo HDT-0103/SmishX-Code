@@ -1,0 +1,3 @@
+run,idx,rater,has_decision,has_explanation,has_advice,completeness,factual_consistency,unsupported_claim,notes
+EXAMPLE_D1__qwen3-vl-8b-instruct__full,0,rater1,1,1,1,3,1,,
+EXAMPLE_D1__qwen3-vl-8b-instruct__full,0,rater2,1,1,0,2,1,,missing concrete advice
